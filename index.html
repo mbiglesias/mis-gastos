@@ -2312,9 +2312,10 @@ function rTxList(){
   chWrap.innerHTML=mainRow+subRow;
 
   const q=(document.getElementById('txSearch')?.value||'').toLowerCase().trim();
-  // Con filtro de categoría (o búsqueda), la lista tiene que cerrar con el Resumen,
-  // que cuenta las cuotas que se cobran este mes aunque la compra sea de un mes anterior.
-  if(filt!=='Todos'||q){
+  // La lista cierra con el Resumen: se muestran también las cuotas que se cobran
+  // este mes aunque la compra sea de un mes anterior.
+  const _dueThisMonth=new Set(crDue(CM,CY).map(g=>g.id));
+  {
     const prevCuotas=crDue(CM,CY).filter(g=>{
       const d=new Date(g.date+'T12:00:00');
       return !(d.getMonth()===CM&&d.getFullYear()===CY); // las de este mes ya están como compra
@@ -2348,7 +2349,8 @@ function rTxList(){
       const debtTotal=gs.filter(g=>g.isDebtPayment).reduce((s,g)=>s+(+g.amount),0);
       // credit = card-debits (monthly) + first cuota of credit purchases
       const creditTotal=gs.filter(g=>g._isCardDebit||g._creditPurchase||g._prevCuota).reduce((s,g)=>{
-        if(g._creditPurchase)return s+(+g.amount)/(g._instTotal||1);
+        // compra de este mes: suma solo si su primera cuota se cobra este mes
+        if(g._creditPurchase)return s+(_dueThisMonth.has(g.id)?(+g.amount)/(g._instTotal||1):0);
         if(g._prevCuota)return s+(+g._cuota||0);
         return s+(+g.amount);
       },0);
@@ -2449,8 +2451,10 @@ function rTxList(){
             : '';
 
       const displayAmt=g._creditPurchase?fmt(g.amount/(g._instTotal||1)):isInst?fmt(cuota):fmt(g.amount);
+      const _firstCuota=g._creditPurchase&&!_dueThisMonth.has(g.id)?firstCuotaLabel(g):'';
       const subAmt=g._creditPurchase&&g._instTotal>1
-        ?'<div class="tx-amt-sub">'+fmt(g.amount)+' total</div>'
+        ?'<div class="tx-amt-sub">'+fmt(g.amount)+' total'+(_firstCuota?' · se cobra desde '+_firstCuota:'')+'</div>'
+        :_firstCuota?'<div class="tx-amt-sub">se cobra en '+_firstCuota+'</div>'
         :isInst?'<div class="tx-amt-sub">Total: '+fmt(g.amount)+'</div>'
         :(isCr&&inst>1?'<div class="tx-amt-sub">'+fmt(cuota)+'/mes</div>'+'':'');
       const amtColor=g._creditPurchase?'color:var(--purple)':isInst&&!g._isCardDebit?'color:var(--purple)':'';
@@ -2482,6 +2486,13 @@ function rTxList(){
 }
 
 
+function firstCuotaLabel(g){
+  const s=new Date(g.date+'T12:00:00');
+  const cd=getClosingDay(g.cardId,s.getMonth(),s.getFullYear());const eom=cd>=28;
+  const fm=s.getDate()<=cd?(eom?s.getMonth()+1:s.getMonth()):(eom?s.getMonth()+2:s.getMonth()+1);
+  const d=new Date(s.getFullYear(),fm,1);
+  return d.toLocaleDateString('es-UY',{month:'short'}).replace('.','');
+}
 function crDue(m,y){
   const results=[];
   S.gastos.forEach(g=>{
