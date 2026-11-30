@@ -2355,7 +2355,11 @@ function rTxList(){
         return s+(+g.amount);
       },0);
       const total=debitTotal+creditTotal;
-      const count=gs.length;
+      // compras con tarjeta hechas este mes que se cobran más adelante: se listan pero no suman
+      const later=gs.filter(g=>g._creditPurchase&&!_dueThisMonth.has(g.id));
+      const laterAmt=later.reduce((s,g)=>s+(+g.amount)/(g._instTotal||1),0);
+      const laterNote=later.length?` · ${later.length} compra${later.length!==1?'s':''} (${fmt(laterAmt)}) se cobra${later.length!==1?'n':''} más adelante`:'';
+      const count=gs.length-later.length;
       const label=q?`"${q}"`:filt!=='Todos'?filt:'';
       let summary='';
       if(filt==='Todos'&&!q){
@@ -2363,9 +2367,9 @@ function rTxList(){
         if(debitTotal>0)parts.push(`${fmt(debitTotal)} débito`);
         if(creditTotal>0)parts.push(`${fmt(creditTotal)} crédito`);
         if(debtTotal>0)parts.push(`+${fmt(debtTotal)} deudas`);
-        summary=parts.join(' · ')+` — ${count} gasto${count!==1?'s':''}`;
+        summary=(parts.length?parts.join(' · '):fmt(0))+` — ${count} gasto${count!==1?'s':''} este mes`+laterNote;
       } else {
-        summary=`${label?label+': ':''}${fmt(total)} en ${count} gasto${count!==1?'s':''}`;
+        summary=`${label?label+': ':''}${fmt(total)} este mes en ${count} gasto${count!==1?'s':''}`+laterNote;
       }
       filtTotalEl.textContent=summary;
       filtTotalEl.style.display='block';
@@ -2457,7 +2461,7 @@ function rTxList(){
         :_firstCuota?'<div class="tx-amt-sub">se cobra en '+_firstCuota+'</div>'
         :isInst?'<div class="tx-amt-sub">Total: '+fmt(g.amount)+'</div>'
         :(isCr&&inst>1?'<div class="tx-amt-sub">'+fmt(cuota)+'/mes</div>'+'':'');
-      const amtColor=g._creditPurchase?'color:var(--purple)':isInst&&!g._isCardDebit?'color:var(--purple)':'';
+      const amtColor=_firstCuota?'color:var(--text-muted)':g._creditPurchase?'color:var(--purple)':isInst&&!g._isCardDebit?'color:var(--purple)':'';
 
       const tapAttr=`onclick="openGastoDetail('${g.id}',${JSON.stringify(isInst)},${JSON.stringify(instNum)},${JSON.stringify(inst)})"`;
       const leftBorder=isInst&&!g._isCardDebit?'border-left:3px solid var(--purple);':'';
