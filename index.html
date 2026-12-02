@@ -2095,7 +2095,8 @@ function init() {
       await syncNow();
       if (window._fbListen) window._fbListen(onRemoteState);
       popCats(); updCurUI(); updCurLabels(); try{renderAll();}catch(e){console.error('renderAll auth error:',e);}
-      setTimeout(maybeAskSalaryCredit, 700);
+      if (window._walletPending) setTimeout(handleWalletPending, 500);
+      else setTimeout(maybeAskSalaryCredit, 700);
       // API key
       // La API key es opcional (solo para escanear): se pide recién cuando se intenta escanear
       if (S.apiKey) {
@@ -4292,6 +4293,11 @@ function goConfirm(src){
   // reset pay type UI — default to debit
   selPay('debit');
   document.getElementById('instRow').classList.remove('sh');
+  if(src==='scan'&&window._walletCardId){
+    selPay('credit');
+    const cs=document.getElementById('mCardId');if(cs)cs.value=window._walletCardId;
+    window._walletCardId=null;
+  }
   document.getElementById('ptDesc').textContent=`"${desc}" — ${cur==='UYU'?'$U ':' USD '}${amt}`;
   openM('mPayType');
 }
@@ -5326,6 +5332,70 @@ function showPreview(data){
   document.getElementById('prev').classList.add('sh');
   document.getElementById('prev').scrollIntoView({behavior:'smooth',block:'start'});
 }
+// ============================================================
+// APPLE WALLET → gasto precargado
+// Un atajo de iPhone abre la app con ?wallet=1&monto=...&comercio=...&tarjeta=...
+// La app muestra el gasto listo para confirmar.
+// ============================================================
+(function captureWalletParams(){
+  try{
+    const qs=new URLSearchParams(location.search);
+    if(!qs.has('wallet'))return;
+    window._walletPending={monto:qs.get('monto')||'',comercio:qs.get('comercio')||'',tarjeta:qs.get('tarjeta')||'',moneda:qs.get('moneda')||''};
+    // se limpia la URL para que recargar no vuelva a cargar el gasto
+    history.replaceState(null,'',location.pathname+location.hash);
+  }catch(e){}
+})();
+// "$U 1.234,50", "UYU 1,234.50", "US$ 12.99", "$ 450" → {amount, currency}
+function parseWalletAmount(raw,forced){
+  const str=String(raw||'').trim();
+  let cur=(forced||'').toUpperCase();
+  if(cur!=='USD'&&cur!=='UYU'){
+    if(/US\$|U\$S|USD|U\$D|\bUS\b/i.test(str))cur='USD';
+    else cur='UYU';
+  }
+  let n=str.replace(/[^0-9.,]/g,'');
+  const lastDot=n.lastIndexOf('.'),lastCom=n.lastIndexOf(',');
+  if(lastDot>-1&&lastCom>-1){
+    const dec=lastDot>lastCom?'.':',',th=dec==='.'?',':'.';
+    n=n.split(th).join('').replace(dec,'.');
+  }else if(lastCom>-1){
+    n=/,\d{1,2}$/.test(n)?n.replace(/\./g,'').replace(',','.'):n.replace(/,/g,'');
+  }else if(lastDot>-1){
+    if(!/\.\d{1,2}$/.test(n))n=n.replace(/\./g,'');
+  }
+  const amount=parseFloat(n);
+  return {amount:isNaN(amount)?null:Math.round(amount*100)/100,currency:cur};
+}
+// La tarjeta de Wallet ("Visa Santander", "Itaú Volar"...) contra las tarjetas cargadas
+function matchWalletCard(name){
+  const t=_dupTokens(name);if(!t.length)return null;
+  let best=null,score=0;
+  getCards().forEach(c=>{
+    const ct=_dupTokens(c.name+' '+(c.id||'').replace(/-/g,' '));
+    const sc=ct.filter(w=>t.includes(w)).length;
+    if(sc>score){score=sc;best=c;}
+  });
+  return best;
+}
+// Categoría: la del último gasto parecido
+function guessCategory(desc){
+  const prev=(S.gastos||[]).filter(g=>g.category&&_dupDescSimilar(g.desc,desc)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
+  return prev?prev.category:null;
+}
+function handleWalletPending(){
+  const w=window._walletPending;if(!w)return;
+  window._walletPending=null;
+  const {amount,currency}=parseWalletAmount(w.monto,w.moneda);
+  const desc=(w.comercio||'').trim()||'Pago con Wallet';
+  const card=matchWalletCard(w.tarjeta);
+  window._walletCardId=card?card.id:null;
+  tab('escanear');
+  setMode('recibo');
+  showPreview({desc,amount,currency,date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),category:guessCategory(desc),note:w.tarjeta?'Wallet · '+w.tarjeta:'Wallet'});
+  toast(card?'Pago con '+card.name+' listo para guardar':'Pago listo para guardar');
+}
+
 // ============================================================
 // DUPLICADOS — ¿este gasto ya está anotado?
 // ============================================================
