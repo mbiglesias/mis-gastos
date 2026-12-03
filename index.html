@@ -960,8 +960,13 @@ onAuthStateChanged(auth, (user) => {
       <div class="fl">Nota (opcional)</div>
       <input type="text" class="fi" id="agNote" placeholder="Ej: Transferencia de sueldo">
     </div>
+    <label id="agToDispRow" style="display:none;align-items:flex-start;gap:10px;margin-bottom:14px;padding:10px 12px;background:var(--bg);border-radius:var(--r);cursor:pointer">
+      <input type="checkbox" id="agToDisp" checked style="width:18px;height:18px;margin-top:1px;flex-shrink:0;accent-color:#4772fa">
+      <span><span style="font-size:13px;font-weight:600;display:block">Sumar al disponible de este mes</span>
+      <span style="font-size:11px;color:var(--text-muted)">Se agrega como ingreso del mes. Desmarcalo si la plata no la vas a usar en tus gastos.</span></span>
+    </label>
     <div style="display:flex;gap:8px">
-      <button class="btn bp" onclick="confirmAddGoal()">Agregar</button>
+      <button class="btn bp" id="agBtn" onclick="confirmAddGoal()">Agregar</button>
       <button class="btn bg" onclick="closeM('mAddGoal')">Cancelar</button>
     </div>
   </div>
@@ -3836,8 +3841,9 @@ function delGoalEntry(goalIdx,entryIdx){
   const entry=goal.entries[entryIdx];
   if(!confirm(`¿Eliminar este ahorro de ${fmt(entry.amount)}?`))return;
   goal.entries.splice(entryIdx,1);
+  if(entry.ingresoId)S.ingresos=(S.ingresos||[]).filter(x=>x.id!==entry.ingresoId);
   goal.saved=goal.entries.reduce((s,e)=>s+(+e.amount),0);
-  save();rSavings();rCasa();toast('Entrada eliminada');
+  save();renderAll();rCasa();toast('Entrada eliminada');
 }
 
 // ============================================================
@@ -4333,6 +4339,11 @@ function confirmPay(){
   const cardSel=document.getElementById('mCardId');
   const cardId=payType==='credit'&&cardSel&&cardSel.value?cardSel.value:undefined;
   S.gastos.push({id:Date.now()+Math.random().toString(36).substr(2,5),desc:g.desc,amount:+g.amount,category:g.category,date:g.date,note:g.note||'',payType,installments:inst,recurring:g.recurring||false,origAmount:g.origAmount,origCur:g.origCur,tcAtSave:g.origCur==='UYU'?XR:null,debtId:debtId||undefined,cardId:cardId||undefined});
+  if(pendSrc==='scan'&&window._walletCardName){
+    if(!S.walletCardMap)S.walletCardMap={};
+    S.walletCardMap[window._walletCardName]=payType==='credit'?(cardId||''):'debit';
+    window._walletCardName=null;
+  }
   save();renderAll();closeM('mPayType');
   toast(payType==='credit'&&inst>1?`Crédito en ${inst} cuotas registrado ✓`:'Gasto agregado ✓');
   if(pendSrc==='scan')cancelPrev();
@@ -4400,6 +4411,10 @@ function openAddGoal(i, isWithdrawal=false){
   document.getElementById('agDate').value=agDateVal;
   updDateDisplay('agDate','agDateDisp');
   document.getElementById('agNote').value='';
+  const tdRow=document.getElementById('agToDispRow');
+  if(tdRow){tdRow.style.display=isWithdrawal?'flex':'none';document.getElementById('agToDisp').checked=true;}
+  const agBtn=document.getElementById('agBtn');if(agBtn)agBtn.textContent=isWithdrawal?'Retirar':'Agregar';
+  document.getElementById('agNote').placeholder=isWithdrawal?'Ej: Para el viaje':'Ej: Transferencia de sueldo';
   openM('mAddGoal');
 }
 
@@ -4416,10 +4431,19 @@ function confirmAddGoal(){
   if(_isWithdrawal&&Math.abs(amtUSD)>(+goal.saved||0)){
     toast('No podés retirar más de lo ahorrado');return;
   }
-  goal.entries.push({id:Date.now().toString(),amount:amtUSD,date,note,currency:txCur.addgoal,origAmount:v,tcAtSave:txCur.addgoal==='UYU'?XR:null});
+  const entry={id:Date.now().toString(),amount:amtUSD,date,note,currency:txCur.addgoal,origAmount:v,tcAtSave:txCur.addgoal==='UYU'?XR:null};
+  // Retiro que vuelve al mes: se registra también como ingreso, vinculado al retiro
+  const toDisp=_isWithdrawal&&document.getElementById('agToDisp')?.checked;
+  if(toDisp){
+    const ing={id:'ret_'+entry.id,desc:'Retiro de '+goal.name,amount:Math.abs(amtUSD),date,note,origAmount:v,origCur:txCur.addgoal,fromGoalEntry:entry.id};
+    if(!S.ingresos)S.ingresos=[];
+    S.ingresos.push(ing);
+    entry.ingresoId=ing.id;
+  }
+  goal.entries.push(entry);
   goal.saved=goal.entries.reduce((s,e)=>s+(+e.amount),0);
-  save();rSavings();rCasa();closeM('mAddGoal');
-  toast(_isWithdrawal?'Retiro registrado ✓':'Ahorro registrado ✓');
+  save();renderAll();rCasa();closeM('mAddGoal');
+  toast(_isWithdrawal?(toDisp?'Retiro sumado al disponible ✓':'Retiro registrado ✓'):'Ahorro registrado ✓');
 }
 
 function openEditGoalEntry(goalIdx, entryIdx){
@@ -4457,8 +4481,12 @@ function saveEditGoalEntry(){
   entry.origAmount=v;
   entry.currency=txCur.editentry;
   entry.tcAtSave=txCur.editentry==='UYU'?XR:null;
+  if(entry.ingresoId){
+    const ing=(S.ingresos||[]).find(x=>x.id===entry.ingresoId);
+    if(ing)Object.assign(ing,{amount:Math.abs(amtUSD),date,origAmount:v,origCur:txCur.editentry});
+  }
   goal.saved=goal.entries.reduce((s,e)=>s+(+e.amount),0);
-  save();rSavings();rCasa();closeM('mEditGoalEntry');toast('Entrada actualizada ✓');
+  save();renderAll();rCasa();closeM('mEditGoalEntry');toast('Entrada actualizada ✓');
 }
 function delGoal(i){if(!confirm(`¿Eliminar "${S.goals[i].name}"?`))return;S.goals.splice(i,1);save();rSavings();rCasa();toast('Objetivo eliminado');}
 
@@ -5341,7 +5369,13 @@ function showPreview(data){
   try{
     const qs=new URLSearchParams(location.search);
     if(!qs.has('wallet'))return;
-    window._walletPending={monto:qs.get('monto')||'',comercio:qs.get('comercio')||'',tarjeta:qs.get('tarjeta')||'',moneda:qs.get('moneda')||''};
+    const w={monto:qs.get('monto')||'',comercio:qs.get('comercio')||'',tarjeta:qs.get('tarjeta')||'',moneda:qs.get('moneda')||''};
+    // formato recomendado: d = "Monto|Comercio|Tarjeta" codificado (así los espacios no cortan la URL)
+    if(qs.get('d')){
+      const parts=qs.get('d').split('|');
+      w.monto=(parts[0]||'').trim();w.comercio=(parts[1]||'').trim();w.tarjeta=(parts[2]||'').trim();
+    }
+    window._walletPending=w;
     // se limpia la URL para que recargar no vuelva a cargar el gasto
     history.replaceState(null,'',location.pathname+location.hash);
   }catch(e){}
@@ -5383,17 +5417,26 @@ function guessCategory(desc){
   const prev=(S.gastos||[]).filter(g=>g.category&&_dupDescSimilar(g.desc,desc)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
   return prev?prev.category:null;
 }
+function cleanMerchant(m){
+  let t=String(m||'').split(',')[0].trim();
+  t=t.replace(/\s+(visa|master(card)?|oca|amex)\s+(cred(ito)?|deb(ito)?)\.?$/i,'').trim();
+  return t;
+}
 function handleWalletPending(){
   const w=window._walletPending;if(!w)return;
   window._walletPending=null;
   const {amount,currency}=parseWalletAmount(w.monto,w.moneda);
-  const desc=(w.comercio||'').trim()||'Pago con Wallet';
-  const card=matchWalletCard(w.tarjeta);
+  const desc=cleanMerchant(w.comercio)||'Pago con Wallet';
+  // primero lo que ya aprendió de pagos anteriores con esa tarjeta de Wallet
+  const learned=w.tarjeta&&S.walletCardMap?S.walletCardMap[w.tarjeta]:undefined;
+  const card=learned&&learned!=='debit'?getCards().find(c=>c.id===learned):(learned==='debit'?null:matchWalletCard(w.tarjeta));
   window._walletCardId=card?card.id:null;
+  window._walletCardName=w.tarjeta||null;
+  window._walletIsDebit=learned==='debit';
   tab('escanear');
   setMode('recibo');
   showPreview({desc,amount,currency,date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),category:guessCategory(desc),note:w.tarjeta?'Wallet · '+w.tarjeta:'Wallet'});
-  toast(card?'Pago con '+card.name+' listo para guardar':'Pago listo para guardar');
+  toast(card?'Pago con '+card.name+' listo para guardar':(w.tarjeta&&!learned?'Elegí con qué tarjeta pagaste: la app lo recuerda para la próxima':'Pago listo para guardar'));
 }
 
 // ============================================================
@@ -5488,6 +5531,11 @@ function addIngreso(){
 }
 
 function delIngreso(id){
+  const ing=S.ingresos.find(i=>i.id===id);
+  if(ing&&ing.fromGoalEntry){
+    if(!confirm('Este ingreso viene de un retiro de ahorros. Si lo borrás, el retiro queda registrado en el bolsillo pero deja de sumar al disponible. ¿Seguir?'))return;
+    (S.goals||[]).forEach(g=>(g.entries||[]).forEach(e=>{if(e.ingresoId===id)delete e.ingresoId;}));
+  }
   S.ingresos=S.ingresos.filter(i=>i.id!==id);
   save();renderAll();toast('Ingreso eliminado');
 }
