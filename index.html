@@ -1004,21 +1004,26 @@ onAuthStateChanged(auth, (user) => {
 
 <div class="mo hid" id="mMas" onclick="overlayClose(event,'mMas')">
   <div class="modal"><div class="mh"></div>
-    <div class="mt" style="margin-bottom:16px">Más secciones</div>
+    <div class="mt" style="margin-bottom:16px">Más</div>
     <div style="display:flex;flex-direction:column;gap:2px">
-      <button class="mas-item" onclick="closeMas();tab('escanear')"><div style="width:32px;height:32px;border-radius:8px;background:#4b556315;border:1px solid #4b556325;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><span>Escanear recibo</span></button>
-      <button class="mas-item" onclick="closeMas();tab('ingresos')"><div style="width:32px;height:32px;border-radius:8px;background:#16a34a15;border:1px solid #16a34a25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span>Ingresos</span></button>
-      <button class="mas-item" onclick="closeMas();tab('analisis')"><div style="width:32px;height:32px;border-radius:8px;background:#7c3aed15;border:1px solid #7c3aed25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><span>Análisis mensual</span></button>
-      <button class="mas-item" onclick="closeMas();tab('anual')"><div style="width:32px;height:32px;border-radius:8px;background:#4772fa15;border:1px solid #4772fa25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4772fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span>Vista anual</span></button>
+      <button class="mas-item" onclick="closeMas();tab('anual')"><div style="width:32px;height:32px;border-radius:8px;background:#4772fa15;border:1px solid #4772fa25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4772fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span>Análisis</span></button>
       <button class="mas-item" onclick="closeMas();tab('presupuestos')"><div style="width:32px;height:32px;border-radius:8px;background:#f9731615;border:1px solid #f9731625;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 1.93 11.07M4.93 4.93A10 10 0 0 0 3 12a10 10 0 0 0 4.07 8.07M12 2a10 10 0 0 1 7.07 17.07"/></svg></div><span>Presupuestos y categorías</span></button>
-      <button class="mas-item" onclick="closeMas();tab('hogar')"><div style="width:32px;height:32px;border-radius:8px;background:#ec489915;border:1px solid #ec489925;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>Gastos del hogar</span></button>
-      <button class="mas-item" id="masCasa" style="display:none" onclick="closeMas();tab('casa')"><div style="width:32px;height:32px;border-radius:8px;background:#06b6d415;border:1px solid #06b6d425;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>Tracker Casa</span></button>
-      <button class="mas-item" onclick="closeMas();openCards()"><div style="width:32px;height:32px;border-radius:8px;background:#4772fa15;border:1px solid #4772fa25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4772fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><span>Tarjetas</span></button>
-      <button class="mas-item" onclick="closeMas();openM('mSheets')"><div style="width:32px;height:32px;border-radius:8px;background:#22c55e15;border:1px solid #22c55e25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div><span id="sheetsBtnLbl">Conectar Google Sheets</span></button>
+      <button class="mas-item" onclick="closeMas();tab('ingresos')"><div style="width:32px;height:32px;border-radius:8px;background:#16a34a15;border:1px solid #16a34a25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span>Ingresos</span></button>
+      <button class="mas-item" id="masHogar" onclick="closeMas();tab('hogar')"><div style="width:32px;height:32px;border-radius:8px;background:#ec489915;border:1px solid #ec489925;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>Gastos del hogar</span></button>
+      <button class="mas-item" onclick="openM('mAjustes')"><div style="width:32px;height:32px;border-radius:8px;background:#4b556315;border:1px solid #4b556325;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M4.9 19.1l2.2-2.2M16.9 7.1l2.2-2.2"/></svg></div><span>Ajustes</span></button>
     </div>
-    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-      <button class="btn bg" style="font-size:12px" onclick="openM('mApiKey');closeMas()">API Key</button>
-      <button class="btn bg" style="font-size:12px;color:var(--red);border-color:rgba(239,68,68,.2)" onclick="closeMas();signOutAndClear()">Cerrar sesión</button>
+  </div>
+</div>
+
+<div class="mo hid" id="mAjustes" onclick="overlayClose(event,'mAjustes')">
+  <div class="modal"><div class="mh"></div>
+    <div class="mt" style="margin-bottom:16px">Ajustes</div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <button class="mas-item" onclick="openCards()"><div style="width:32px;height:32px;border-radius:8px;background:#4772fa15;border:1px solid #4772fa25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4772fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><span>Tarjetas</span></button>
+      <button class="mas-item" onclick="openM('mSheets')"><div style="width:32px;height:32px;border-radius:8px;background:#22c55e15;border:1px solid #22c55e25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div><span id="sheetsBtnLbl">Conectar Google Sheets</span></button>
+      <button class="mas-item" onclick="openM('mApiKey')"><div style="width:32px;height:32px;border-radius:8px;background:#f9731615;border:1px solid #f9731625;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></div><span>API Key para escanear</span></button>
+      <button class="mas-item" id="masCasa" style="display:none" onclick="closeM('mAjustes');tab('casa')"><div style="width:32px;height:32px;border-radius:8px;background:#06b6d415;border:1px solid #06b6d425;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>Tracker de la compra</span></button>
+      <button class="mas-item" onclick="signOutAndClear()"><div style="width:32px;height:32px;border-radius:8px;background:#ef444415;border:1px solid #ef444425;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg></div><span>Cerrar sesión</span></button>
     </div>
   </div>
 </div>
@@ -1134,22 +1139,34 @@ onAuthStateChanged(auth, (user) => {
     <div class="mt" id="hgTitle">Gasto del hogar</div>
     <div id="hgDup" class="dup-note" style="display:none"></div>
     <button type="button" id="hgMine" onclick="closeM('mHGasto')" style="display:none;font-size:12px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;font-family:inherit;padding:6px 0">No es del hogar, es mío</button>
+    <div id="hgMode" style="display:none;gap:6px;margin-top:8px"></div>
     <div class="fld" style="margin:10px 0 12px">
       <div class="fl-row"><div class="fl">Monto</div><div class="mini-cur" id="cur-hgasto"><button class="mini-cur-btn" onclick="selTxCur('hgasto','USD',this)">USD</button><button class="mini-cur-btn" onclick="selTxCur('hgasto','UYU',this)">UYU</button></div></div>
       <input type="number" inputmode="decimal" class="fi" id="hgAmt" placeholder="0" style="font-size:22px;font-weight:700;padding:12px">
     </div>
     <div class="fl" style="margin-bottom:6px">Categoría</div>
     <div id="hgCats" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
-    <div class="fl" style="margin-bottom:6px">¿De dónde salió la plata?</div>
+    <div class="fl" id="hgPaidLbl" style="margin-bottom:6px">¿De dónde salió la plata?</div>
     <div id="hgPaid" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+    <div class="fld" id="hgInstRow" style="display:none;margin-bottom:12px"><div class="fl">Cuotas</div><select class="fi" id="hgInst"></select></div>
     <div class="fr" style="margin-bottom:14px">
       <div class="fld"><div class="fl">Detalle (opcional)</div><input type="text" class="fi" id="hgDesc" placeholder="Ej: Feria"></div>
       <div class="fld"><div class="fl">Fecha</div><input type="date" class="fi" id="hgDate"></div>
     </div>
+    <label id="hgRecRow" style="display:none;align-items:center;gap:8px;margin:-4px 0 14px;cursor:pointer;font-size:13px;color:var(--text-mid)"><input type="checkbox" id="hgRec" style="width:18px;height:18px;accent-color:var(--accent)"> Se repite todos los meses</label>
     <div style="display:flex;gap:8px">
       <button class="btn bp" style="flex:1" onclick="saveHGasto()">Guardar</button>
       <button class="btn bg" onclick="closeM('mHGasto')">Cancelar</button>
       <button class="btn bg" id="hgDel" style="color:var(--red);border-color:rgba(239,68,68,.2)" onclick="delHMov(_hEdit,'mHGasto')">Eliminar</button>
+    </div>
+    <div id="hgOther" style="display:none;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
+      <div class="fl" style="margin-bottom:8px">O registrar otra cosa</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="chip" style="padding:8px 13px;font-size:12px" onclick="closeM('mHGasto');tab('escanear')">Escanear</button>
+        <button type="button" class="chip" style="padding:8px 13px;font-size:12px" onclick="openQuickSaving()">Ahorro</button>
+        <button type="button" class="chip" id="hgDebt" style="padding:8px 13px;font-size:12px" onclick="openQuickDebtPay()">Pago de deuda</button>
+        <button type="button" class="chip" style="padding:8px 13px;font-size:12px" onclick="openCreditSaving()">Ahorro en tarjeta</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1510,34 +1527,6 @@ onAuthStateChanged(auth, (user) => {
           <div class="scan-sub">En iOS: <strong>mantené presionado → Pegar</strong><br>En desktop: <strong>⌘V</strong> o arrastrá la imagen</div>
         </div>
       </div>
-      <div class="fc">
-        <div class="ft">Carga manual</div>
-        <div class="fr f1" style="margin-bottom:8px">
-          <div class="fld"><div class="fl">Descripción</div><input type="text" class="fi" id="md" placeholder="¿Qué fue?"></div>
-        </div>
-        <div class="fr" style="margin-bottom:8px">
-          <div class="fld">
-            <div class="fl-row"><div class="fl">Monto</div><div class="mini-cur" id="cur-manual"><button class="mini-cur-btn on" onclick="selTxCur('manual','USD',this)">USD</button><button class="mini-cur-btn" onclick="selTxCur('manual','UYU',this)">UYU</button></div></div>
-            <input type="number" class="fi" id="ma" placeholder="0">
-          </div>
-          <div class="fld"><div class="fl">Fecha</div><div class="date-wrap" onclick="this.querySelector('input[type=date]').showPicker?this.querySelector('input[type=date]').showPicker():this.querySelector('input[type=date]').click()"><input type="date" class="fi" id="mf" onchange="updDateDisplay('mf','mfDisp')"><div class="date-display" style="cursor:pointer" id="mfDisp"><span>DD/MM/AAAA</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div></div>
-        </div>
-        <div class="fr" style="margin-bottom:8px">
-          <div class="fld"><div class="fl">Categoría</div><select class="fi" id="mc" onchange="handleCatSelect('mc')"></select></div>
-          <div class="fld"><div class="fl">Nota</div><input type="text" class="fi" id="mn" placeholder="Opcional..."></div>
-        </div>
-        <label style="display:flex;align-items:center;gap:8px;padding:10px 0;cursor:pointer;font-size:13px;color:var(--text-mid)">
-          <input type="checkbox" id="mRecurring" style="width:16px;height:16px;accent-color:var(--accent)">
-          Pago recurrente (se repite cada mes)
-        </label>
-        <div id="debtLinkRow" style="display:none;margin-bottom:8px">
-          <div class="fl" style="margin-bottom:4px">Pago de deuda</div>
-          <select class="fi" id="mDebtLink" style="width:100%">
-            <option value="">— No vincular —</option>
-          </select>
-        </div>
-        <button class="btn bp" onclick="goConfirm('manual')" style="width:100%">Agregar gasto</button>
-      </div>
     </div>
 
     <!-- ESTADO DE CUENTA MODE -->
@@ -1607,6 +1596,7 @@ onAuthStateChanged(auth, (user) => {
 
   <!-- ANUAL -->
   <div id="t-analisis" style="display:none">
+    <div class="chips" style="margin-bottom:12px"><button class="chip" onclick="tab('anual')">Por año</button><button class="chip on" onclick="tab('analisis')">Comentario del mes (IA)</button></div>
     <div style="padding-bottom:32px">
       <div style="font-size:18px;font-weight:700;margin-bottom:4px">Análisis mensual</div>
       <div style="font-size:13px;color:var(--text-muted);margin-bottom:20px">Análisis IA de tus gastos por mes</div>
@@ -1615,6 +1605,7 @@ onAuthStateChanged(auth, (user) => {
   </div>
 
   <div id="t-anual" style="display:none">
+    <div class="chips" style="margin-bottom:12px"><button class="chip on" onclick="tab('anual')">Por año</button><button class="chip" onclick="tab('analisis')">Comentario del mes (IA)</button></div>
     <div class="mnav" style="justify-content:space-between">
       <button class="marr" onclick="chY(-1)">‹</button>
       <div class="mlbl" id="yearLbl"></div>
@@ -1871,16 +1862,7 @@ onAuthStateChanged(auth, (user) => {
 <div class="toast" id="toast"></div>
 
 <!-- FLOATING SCAN BUTTON -->
-<div id="fabMenu" style="display:none;position:fixed;bottom:96px;right:20px;z-index:40;flex-direction:column;gap:8px;align-items:flex-end">
-  <button id="fabHogar" onclick="closeFab();openHGasto()" style="display:none;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#ec489915;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>Gasto del hogar</span></button>
-  <button onclick="closeFab();tab('escanear')" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#4b556315;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><span>Escanear recibo</span></button>
-  <button onclick="closeFab();openQuickAdd()" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#4772fa15;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4772fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span>Gasto rápido</span></button>
-  <button onclick="closeFab();openQuickSaving()" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#16a34a15;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/></svg></div><span>Ahorro rápido</span></button>
-  <button onclick="closeFab();openQuickDebtPay()" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#ef444415;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div><span>Pago de deuda</span></button>
-  <button onclick="closeFab();openCreditSaving()" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#7c3aed15;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><span>Ahorro en tarjeta</span></button>
-</div>
-<div id="fabOverlay" style="display:none;position:fixed;inset:0;z-index:39" onclick="closeFab()"></div>
-<button class="fab" id="fabBtn" onclick="toggleFab()" title="Agregar">+</button>
+<button class="fab" id="fabBtn" onclick="openAdd()" title="Agregar gasto" aria-label="Agregar gasto">+</button>
 
 <script>
 // ============================================================
@@ -4448,37 +4430,6 @@ function setCardF(id){cardFilt=id;filt='Crédito';rTxList();}
 function setF(c){filt=c;cardFilt='';rTxList();}
 
 // ============================================================
-// FAB MENU
-// ============================================================
-let _fabOpen=false;
-function toggleFab(){
-  _fabOpen=!_fabOpen;
-  document.getElementById('fabMenu').style.display=_fabOpen?'flex':'none';
-  document.getElementById('fabOverlay').style.display=_fabOpen?'block':'none';
-  document.getElementById('fabBtn').classList.toggle('open',_fabOpen);
-  document.getElementById('fabBtn').textContent=_fabOpen?'+':'+';
-}
-function closeFab(){
-  _fabOpen=false;
-  document.getElementById('fabMenu').style.display='none';
-  document.getElementById('fabOverlay').style.display='none';
-  document.getElementById('fabBtn').classList.remove('open');
-}
-
-// ============================================================
-// QUICK ADD — skip scan, go straight to manual form
-// ============================================================
-function openQuickAdd(){
-  tab('escanear');
-  setMode('recibo');
-  // Scroll to manual form
-  setTimeout(()=>{
-    const el=document.getElementById('md');
-    if(el){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'});}
-  },100);
-}
-
-// ============================================================
 // SAVINGS HISTORY TOGGLE
 // ============================================================
 window._savingsExpanded={};
@@ -4836,7 +4787,8 @@ function saveNewCat(){
   document.getElementById('ncIcon').value=''; updIconPreview('nc');
   save();popCats();renderAll();
   const modal=document.getElementById('mNewCat');
-  if(modal._bulkCallback&&window._bulkCatIdx!==undefined){
+  if(modal._fromAdd){modal._fromAdd=false;_pCat=name;openM('mHGasto');hDrawGasto();}
+  else if(modal._bulkCallback&&window._bulkCatIdx!==undefined){
     bulkTxs[window._bulkCatIdx].category=name;
     modal._bulkCallback=false;window._bulkCatIdx=undefined;
     closeM('mNewCat');renderBulk();
@@ -7046,9 +6998,9 @@ function hId(p){return p+Date.now().toString(36)+Math.random().toString(36).slic
 
 function updHogarNav(){
   const on=!!S.hogar;
-  const nt=document.getElementById('nt-hogar'),fb=document.getElementById('fabHogar');
+  const nt=document.getElementById('nt-hogar'),mh=document.getElementById('masHogar');
   if(nt){nt.style.display=on?'':'none';nt.parentNode.classList.toggle('six',on);}
-  if(fb)fb.style.display=on?'flex':'none';
+  if(mh)mh.style.display=on?'none':''; // configurado, ya tiene su pestaña
 }
 
 // Tarjeta en Resumen: solo informa, no suma a los números personales
@@ -7094,7 +7046,7 @@ function rHogar(){
   }else if(over>0&&cfg.budget)h+='<div class="alert-banner"><strong>Se pasaron '+hFmt(over)+'</strong> del presupuesto de '+MOS[CM].toLowerCase()+'.</div>';
 
   if(!cfg.budget)h+='<div class="alert-banner" style="margin-top:10px"><strong>Falta el presupuesto.</strong> Poné cuánto gastan por categoría y se calcula cuánto le toca a cada uno.<button class="btn bp" style="width:100%;margin-top:10px" onclick="openHBud()">Cargar presupuesto</button></div>';
-  h+='<div style="display:flex;gap:8px;margin-top:10px"><button class="btn bp" style="flex:1" onclick="openHGasto()">+ Gasto</button><button class="btn bg" style="flex:1;background:var(--white)" onclick="openHResumen()">Resumen para '+hEsc(H.n2)+'</button></div>';
+  h+='<div style="display:flex;gap:8px;margin-top:10px"><button class="btn bp" style="flex:1" onclick="openAdd(\'hogar\')">+ Gasto</button><button class="btn bg" style="flex:1;background:var(--white)" onclick="openHResumen()">Resumen para '+hEsc(H.n2)+'</button></div>';
 
   // Aportes
   h+=ttl('Aportes de '+MOS[CM].toLowerCase(),lnk('Configurar','openHConfig()'))+'<div class="tx-day-box">';
@@ -7176,7 +7128,11 @@ function hChips(id,opts,cur,fn){
     +(id==='hgCats'?'<button type="button" class="chip" style="padding:8px 13px;font-size:12px;border-style:dashed" onclick="addHCat()">+ Otra</button>':'');
 }
 function hPaidOpts(){return [['cuenta','Cuenta común'],['p1',S.hogar.n1],['p2',S.hogar.n2]];}
-function hDrawGasto(){hChips('hgCats',S.hogar.cats.map(c=>[c,c]),_hCat,'pickHCat');hChips('hgPaid',hPaidOpts(),_hPaid,'pickHPaid');}
+function hDrawGasto(){
+  if(_addMode)drawAddMode();
+  if(_addMode==='personal'){drawPersonal();return;}
+  document.getElementById('hgPaidLbl').textContent='¿De dónde salió la plata?';hShow('hgInstRow',false);hShow('hgRecRow',false);
+  hChips('hgCats',S.hogar.cats.map(c=>[c,c]),_hCat,'pickHCat');hChips('hgPaid',hPaidOpts(),_hPaid,'pickHPaid');}
 function pickHCat(i){_hCat=S.hogar.cats[i];hDrawGasto();}
 function pickHPaid(i){_hPaid=hPaidOpts()[i][0];hDrawGasto();}
 function addHCat(){
@@ -7192,9 +7148,68 @@ function openHGasto(id){
   hSetCur('hgasto',m?m.origCur:S.hogar.cur);
   hSet('hgAmt',m?m.origAmount:'');hSet('hgDesc',m?m.desc||'':'');hSet('hgDate',m?m.date:hDateFor());
   _hCat=m?m.cat:S.hogar.cats[0];_hPaid=m?m.paid:'cuenta';
-  _hCapture=false;hShow('hgMine',false);hShow('hgDup',false);
+  _hCapture=false;_addMode=null;['hgMine','hgDup','hgMode','hgOther'].forEach(x=>hShow(x,false));
   hShow('hgDel',!!m);hDrawGasto();openM('mHGasto');
   if(!m)setTimeout(()=>document.getElementById('hgAmt').focus(),60);
+}
+// ---------- Carga única (botón +) ----------
+let _addMode=null,_pCat='',_pPay='debit';
+const _INST=[1,2,3,4,5,6,7,8,9,10,11,12,15,18,21,24,30,36,48,60];
+// Las categorías personales que más se usan en los últimos 90 días
+function topCats(n){
+  const ok=getLeafCats().filter(c=>!c.archived).map(c=>c.name),cut=Date.now()-90*864e5,cnt={};
+  const own=S.hogar&&S.categories.find(c=>getCatId(c)===S.hogar.linkCat);
+  S.gastos.forEach(g=>{if(!g.isDebtPayment&&!g.isSaving&&new Date(g.date+'T12:00:00')>=cut)cnt[g.category]=(cnt[g.category]||0)+1;});
+  return ok.filter(c=>!own||c!==own.name).map((c,i)=>[c,cnt[c]||0,i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).slice(0,n).map(x=>x[0]);
+}
+function openAdd(mode){
+  _hEdit=null;_hCapture=false;
+  _addMode=S.hogar&&(mode==='hogar'||(!mode&&document.getElementById('t-hogar').style.display==='block'))?'hogar':'personal';
+  document.getElementById('hgTitle').textContent='Nuevo gasto';
+  ['hgMine','hgDup','hgDel'].forEach(x=>hShow(x,false));
+  document.getElementById('hgMode').style.display=S.hogar?'flex':'none';hShow('hgOther',true);
+  hShow('hgDebt',(S.debts||[]).some(d=>debtPaidExcl(d.id)<+d.total));
+  const last=S.gastos[S.gastos.length-1];
+  hSetCur('hgasto',_addMode==='hogar'?S.hogar.cur:(last&&last.origCur)||S.currency);
+  hSet('hgAmt','');hSet('hgDesc','');hSet('hgDate',hToday());document.getElementById('hgRec').checked=false;
+  document.getElementById('hgInst').innerHTML=_INST.map(n=>'<option value="'+n+'">'+n+' cuota'+(n>1?'s':'')+'</option>').join('');
+  _pCat=topCats(1)[0]||'';_pPay='debit';_hPaid='cuenta';if(S.hogar)_hCat=S.hogar.cats[0];
+  hDrawGasto();openM('mHGasto');
+  document.getElementById('hgAmt').focus(); // directo en el toque: así el iPhone abre el teclado
+}
+function setAddMode(m){_addMode=m;hDrawGasto();}
+function drawAddMode(){
+  document.getElementById('hgMode').innerHTML=[['personal','Personal'],['hogar','Hogar']].map(([k,l])=>'<button type="button" class="chip'+(k===_addMode?' on':'')+'" style="flex:1;padding:10px;font-size:13px" onclick="setAddMode(\''+k+'\')">'+l+'</button>').join('');
+}
+let _pTop=[];
+function pPayOpts(){return [['debit','Débito']].concat(getCards().length?getCards().map(c=>[c.id,c.name]):[['credit','Crédito']]);}
+function drawPersonal(){
+  _pTop=topCats(6);if(_pCat&&!_pTop.includes(_pCat))_pTop=[_pCat,..._pTop.slice(0,5)];
+  const st='padding:8px 13px;font-size:12px';
+  document.getElementById('hgCats').innerHTML=_pTop.map((c,i)=>'<button type="button" class="chip'+(c===_pCat?' on':'')+'" style="'+st+'" onclick="_pCat=_pTop['+i+'];hDrawGasto()">'+hEsc(c)+'</button>').join('')
+    +'<select class="chip" aria-label="Más categorías" style="'+st+';border-style:dashed;max-width:110px" onchange="pickPCat(this.value)"><option value="">Más…</option>'+document.getElementById('egCat').innerHTML+'</select>';
+  document.querySelector('#hgCats select').value='';
+  document.getElementById('hgPaidLbl').textContent='¿Cómo pagaste?';
+  hChips('hgPaid',pPayOpts(),_pPay,'pickPPay');
+  hShow('hgInstRow',_pPay!=='debit');document.getElementById('hgRecRow').style.display='flex';
+}
+function pickPPay(i){_pPay=pPayOpts()[i][0];if(_pPay==='debit')hSet('hgInst','1');hDrawGasto();}
+function pickPCat(v){
+  if(v==='__newcat__'){
+    hSet('ncName','');hSet('ncBudget','0');hSet('ncIcon','');updIconPreview('nc');
+    document.getElementById('mNewCat')._fromAdd=true;openM('mNewCat');return;
+  }
+  if(v){_pCat=v;hDrawGasto();}
+}
+function savePGasto(){
+  const v=parseFloat(hVal('hgAmt')),date=hVal('hgDate'),cur=txCur.hgasto,cr=_pPay!=='debit';
+  if(!(v>0)){toast('Ingresá un monto');return;}
+  if(!date){toast('Ingresá una fecha');return;}
+  if(!_pCat){toast('Elegí una categoría');return;}
+  const inst=cr?parseInt(hVal('hgInst')):1;
+  S.gastos.push({id:Date.now()+Math.random().toString(36).substr(2,5),desc:hVal('hgDesc')||_pCat,amount:toUSD(v,cur),category:_pCat,date,note:'',payType:cr?'credit':'debit',installments:inst,recurring:document.getElementById('hgRec').checked,origAmount:v,origCur:cur,tcAtSave:cur==='UYU'?XR:null,cardId:cr&&_pPay!=='credit'?_pPay:undefined});
+  save();closeM('mHGasto');renderAll();
+  toast('Guardado en '+_pCat+(inst>1?' · '+inst+' cuotas':'')+' ✓');
 }
 // Monto en la moneda de la cuenta. Al editar sin tocar el monto se conserva el tipo de cambio original.
 function hMoney(v,cur,old){
@@ -7203,6 +7218,7 @@ function hMoney(v,cur,old){
 }
 function hPut(m){const i=S.hogarMovs.findIndex(x=>x.id===m.id);if(i>=0)S.hogarMovs[i]=m;else S.hogarMovs.push(m);}
 function saveHGasto(){
+  if(_addMode==='personal'){savePGasto();return;}
   const v=parseFloat(hVal('hgAmt')),date=hVal('hgDate');
   if(!(v>0)){toast('Ingresá un monto');return;}
   if(!date){toast('Ingresá una fecha');return;}
