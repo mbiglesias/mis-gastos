@@ -1236,6 +1236,8 @@ onAuthStateChanged(auth, (user) => {
       <div class="fld"><div class="fl">Presupuesto mensual</div><input type="number" inputmode="decimal" class="fi" id="hcBud" placeholder="0" oninput="updHSplit()"></div>
       <div class="fld"><div class="fl">Moneda de la cuenta</div><select class="fi" id="hcCur" onchange="updHSplit()"><option value="UYU">Pesos (UYU)</option><option value="USD">Dólares (USD)</option></select></div>
     </div>
+    <div class="fld" style="margin-bottom:10px"><div class="fl">Extra de tu pareja por la casa, por mes (opcional)</div><input type="number" inputmode="decimal" class="fi" id="hcExtra" placeholder="0" oninput="updHSplit()">
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Lo pone en la cuenta común y se descuenta de tu parte. Va en la moneda de la cuenta.</div></div>
     <div class="alert-banner" id="hcSplit" style="margin:0 0 14px"></div>
     <div style="display:flex;gap:8px">
       <button class="btn bp" style="flex:1" onclick="saveHConfig()">Guardar</button>
@@ -6918,7 +6920,7 @@ document.addEventListener('click', function(e) {
 // ============================================================
 // HOGAR — cuenta de gastos compartida
 // S.hogar: configuración {n1,n2,cur,cats,fijos,hist}. Persona 1 = dueña de la cuenta de la app.
-//   hist: [{from:'YYYY-MM',s1,c1,s2,c2,pct1,budget}] → cambiar sueldos o presupuesto no toca meses anteriores
+//   hist: [{from:'YYYY-MM',s1,c1,s2,c2,pct1,budget,extra}] (extra: lo que la persona 2 pone de más por la casa y se le descuenta a la 1) → cambiar sueldos o presupuesto no toca meses anteriores
 // S.hogarMovs: movimientos. amt siempre en la moneda de la cuenta común (S.hogar.cur), salvo mejoras.
 //   gasto  {cat,desc,paid:'cuenta'|'p1'|'p2',reint:fecha|null,fijoId}
 //   aporte {who,gastoId}   ajuste {amt con signo}   mejora {who,desc,origAmount,origCur}
@@ -6937,6 +6939,8 @@ function hMovs(){return S.hogarMovs||[];}
 function hCfg(ym){let e=null;(S.hogar.hist||[]).forEach(h=>{if(h.from<=ym)e=h;});return e||(S.hogar.hist||[])[0];}
 // Lo que pone cada uno; p2 se calcula por diferencia para que siempre sume el total
 function hSplit(total,pct1){const p1=Math.round(total*pct1);return {p1,p2:Math.round(total)-p1};}
+// Aporte del mes: proporcional al sueldo, y el extra por la casa pasa de la parte de p1 a la de p2
+function hDue(cfg){const s=hSplit(cfg.budget,cfg.pct1),x=Math.min(Math.round(cfg.extra||0),s.p1);return {p1:s.p1-x,p2:s.p2+x,x};}
 function hDateFor(){ // fecha por defecto según el mes que se está viendo
   const v=_ymKey(CM,CY),c=curYM();
   if(v===c)return hToday();
@@ -6991,7 +6995,7 @@ function rHogar(){
     return;
   }
   const H=S.hogar,ym=_ymKey(CM,CY),cfg=hCfg(ym),M=hMonth(ym),saldo=hSaldo(ym),pend=hPend(ym);
-  const pendTot=pend.reduce((s,m)=>s+m.amt,0),sp=hSplit(cfg.budget,cfg.pct1),isPast=ym<curYM();
+  const pendTot=pend.reduce((s,m)=>s+m.amt,0),sp=hDue(cfg),isPast=ym<curYM();
   const pct=cfg.budget>0?Math.min(M.spent/cfg.budget*100,100):0,over=M.spent-cfg.budget;
   const ttl=(t,btn)=>'<div style="display:flex;justify-content:space-between;align-items:center;margin:18px 2px 8px"><div style="font-size:13px;font-weight:700">'+t+'</div>'+(btn||'')+'</div>';
   const lnk=(t,fn)=>'<button onclick="'+fn+'" style="font-size:12px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;font-family:inherit;padding:6px 0">'+t+'</button>';
@@ -7018,7 +7022,7 @@ function rHogar(){
   [['p1',cfg.pct1,sp.p1,M.a1],['p2',1-cfg.pct1,sp.p2,M.a2]].forEach(([w,pc,due,got])=>{
     const left=due-got;
     h+='<div class="tx-day-item" style="cursor:default"><div class="tx-info"><div class="tx-name">'+hEsc(hName(w))+' <span style="color:var(--text-muted);font-weight:500">'+Math.round(pc*100)+'%</span></div>'
-      +'<div class="tx-meta">'+(got>0?'Puso '+hFmt(got)+' de '+hFmt(due):'Le toca poner '+hFmt(due))+'</div></div>'
+      +'<div class="tx-meta">'+(got>0?'Puso '+hFmt(got)+' de '+hFmt(due):'Le toca poner '+hFmt(due))+(sp.x?'<span>'+(w==='p1'?hFmt(sp.x)+' menos por la casa':'incluye '+hFmt(sp.x)+' por la casa')+'</span>':'')+'</div></div>'
       +(left>0.5?'<button class="btn bg" style="'+small+'" onclick="openHAporte(\''+w+'\')">Registrar</button>':'<span class="tx-badge tx-badge-save" style="font-size:11px">Listo</span>')+'</div>';
   });
   h+='</div>';
@@ -7146,7 +7150,7 @@ function openHAporte(who,id){
   document.getElementById('haTitle').textContent='Aporte de '+hName(_haWho);
   const ym=_ymKey(CM,CY),cfg=hCfg(ym),M=hMonth(ym);
   hSetCur('haporte',m?m.origCur:S.hogar.cur);
-  hSet('haAmt',m?m.origAmount:Math.max(0,Math.round(hSplit(cfg.budget,cfg.pct1)[_haWho]-(_haWho==='p1'?M.a1:M.a2)))||'');
+  hSet('haAmt',m?m.origAmount:Math.max(0,Math.round(hDue(cfg)[_haWho]-(_haWho==='p1'?M.a1:M.a2)))||'');
   hSet('haDate',m?m.date:hDateFor());
   document.getElementById('haLink').checked=m?!!m.gastoId:true;
   hShow('haLinkRow',_haWho==='p1');hShow('haDel',!!m);openM('mHAporte');
@@ -7230,12 +7234,12 @@ function saveHSaldo(){
 // ---------- Resumen para mandar ----------
 function hResumenText(){
   const ym=_ymKey(CM,CY),cfg=hCfg(ym),M=hMonth(ym),pend=hPend(ym),H=S.hogar;
-  const nm=(CM+1)%12,nc=hCfg(_ymKey(nm,CM===11?CY+1:CY)),sp=hSplit(nc.budget,nc.pct1);
+  const nm=(CM+1)%12,nc=hCfg(_ymKey(nm,CM===11?CY+1:CY)),sp=hDue(nc);
   const L=['*Hogar · '+MOS[CM]+' '+CY+'*','','Gastamos '+hFmt(M.spent)+' de '+hFmt(cfg.budget)];
   M.byCat.forEach(([c,v])=>L.push('• '+c+': '+hFmt(v)));
   L.push('','Pusimos: '+H.n1+' '+hFmt(M.a1)+', '+H.n2+' '+hFmt(M.a2),'Queda en la cuenta: '+hFmt(hSaldo(ym)));
   ['p1','p2'].forEach(w=>{const t=pend.filter(m=>m.paid===w).reduce((s,m)=>s+m.amt,0);if(t)L.push('Falta reintegrarle a '+hName(w)+': '+hFmt(t));});
-  L.push('','Para '+MOS[nm].toLowerCase()+' ponemos:','• '+H.n1+': '+hFmt(sp.p1),'• '+H.n2+': '+hFmt(sp.p2));
+  L.push('','Para '+MOS[nm].toLowerCase()+' ponemos:','• '+H.n1+': '+hFmt(sp.p1),'• '+H.n2+': '+hFmt(sp.p2)+(sp.x?' ('+hFmt(sp.p2-sp.x)+' de gastos + '+hFmt(sp.x)+' por la casa)':''));
   return L.join('\n');
 }
 function openHResumen(){document.getElementById('hrTitle').textContent='Resumen para '+S.hogar.n2;hSet('hrText',hResumenText());openM('mHResumen');}
@@ -7253,20 +7257,21 @@ function openHConfig(){
   hSet('hcN1',H?H.n1:((window._fbUser&&window._fbUser.displayName)||'').split(' ')[0]);hSet('hcN2',H?H.n2:'');
   hSetCur('hsal1',c?c.c1:'USD');hSetCur('hsal2',c?c.c2:'UYU');
   hSet('hcS1',c?c.s1:(+S.salary?Math.round(S.salary):''));hSet('hcS2',c?c.s2:'');
-  hSet('hcBud',c?c.budget:'');hSet('hcCur',H?H.cur:'UYU');
+  hSet('hcBud',c?c.budget:'');hSet('hcExtra',c&&c.extra?c.extra:'');hSet('hcCur',H?H.cur:'UYU');
   document.getElementById('hcCur').disabled=has; // con movimientos cargados no se puede cambiar
   updHSplit();openM('mHConfig');
 }
 function hReadCfg(){
   const s1=parseFloat(hVal('hcS1'))||0,s2=parseFloat(hVal('hcS2'))||0,c1=txCur.hsal1,c2=txCur.hsal2;
   const a=hConv(s1,c1,'USD'),b=hConv(s2,c2,'USD');
-  return {s1,c1,s2,c2,pct1:a+b>0?a/(a+b):.5,budget:parseFloat(hVal('hcBud'))||0};
+  return {s1,c1,s2,c2,pct1:a+b>0?a/(a+b):.5,budget:parseFloat(hVal('hcBud'))||0,extra:Math.max(0,parseFloat(hVal('hcExtra'))||0)};
 }
 function updHSplit(){
   const c=hReadCfg(),el=document.getElementById('hcSplit'),cur=hVal('hcCur');
   if(!c.s1||!c.s2){el.textContent='Completá los dos sueldos para ver cuánto pone cada uno.';return;}
-  const sp=hSplit(c.budget,c.pct1),p=Math.round(c.pct1*100);
-  el.textContent=(hVal('hcN1')||'Vos')+' '+p+'%'+(c.budget?' ('+hFmtC(sp.p1,cur)+')':'')+' · '+(hVal('hcN2')||'Tu pareja')+' '+(100-p)+'%'+(c.budget?' ('+hFmtC(sp.p2,cur)+')':'');
+  const sp=hDue(c),p=Math.round(c.pct1*100);
+  el.textContent=(hVal('hcN1')||'Vos')+' '+p+'%'+(c.budget?' ('+hFmtC(sp.p1,cur)+')':'')+' · '+(hVal('hcN2')||'Tu pareja')+' '+(100-p)+'%'+(c.budget?' ('+hFmtC(sp.p2,cur)+')':'')
+    +(c.budget&&c.extra>sp.x?'. El extra supera tu parte: se toma hasta '+hFmtC(sp.x,cur)+'.':'');
 }
 function saveHConfig(){
   const n1=hVal('hcN1'),n2=hVal('hcN2'),c=hReadCfg(),ym=_ymKey(CM,CY);
