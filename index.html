@@ -517,7 +517,7 @@ onAuthStateChanged(auth, (user) => {
 
   /* FLOATING SCAN BUTTON */  /* FLOATING SCAN BUTTON */
   .pw[onclick]{cursor:pointer}
-  @media(min-width:481px){body{border-left:1px solid var(--border);border-right:1px solid var(--border)}}
+  @media(min-width:481px) and (max-width:999px){body{border-left:1px solid var(--border);border-right:1px solid var(--border)}}
 
   /* CUSTOM DATE INPUT */
   .date-wrap{position:relative;display:flex;align-items:center}
@@ -727,6 +727,74 @@ onAuthStateChanged(auth, (user) => {
   .tx-meta .nt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;max-width:100%}
   .no-link{white-space:nowrap}
   .tx-badge-save{background:var(--green-light);color:#0B7A4B}
+
+  #side,#dpane{display:none}
+  /* ESCRITORIO — mismos componentes, otra distribución. Por debajo de 1000px no aplica nada de esto. */
+  @media(min-width:1000px){
+    body{max-width:none;border:none;padding-left:232px}
+    #side{display:flex;flex-direction:column;gap:20px;position:fixed;left:0;top:0;bottom:0;width:232px;padding:24px 16px;border-right:1px solid var(--border-light);background:var(--white);z-index:70;overflow-y:auto}
+    #side .seg .chip{min-height:36px;padding:0;text-align:center}
+    #side nav{display:flex;flex-direction:column;gap:2px}
+    .sl-i{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border:none;border-radius:var(--r);background:none;font-size:16px;font-weight:500;color:var(--text-mid);cursor:pointer;text-align:left}
+    .sl-i:hover{background:var(--card)}.sl-i.on{background:var(--bg);color:var(--text);font-weight:600}
+    #side .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:0}
+    #side .foot{margin-top:auto}
+    .bnav{display:none!important}
+    .hdr{display:flex;flex-direction:row-reverse;align-items:center;padding:20px 40px 8px;max-width:1240px}
+    .hdr-top{margin-left:auto;min-height:44px}.hdr-top>div:first-child{display:none!important}
+    .hdr-mnav{gap:4px;margin-left:-12px}.hdr-mnav .marr:first-child,.hdr-mnav .marr:last-child{justify-content:center}
+    #monthBtn{min-width:150px}
+    .hdr-right button[aria-label="Buscar"]{width:240px!important;margin-right:0!important;background:var(--bg)!important;border-radius:var(--pill)!important;justify-content:flex-start!important;padding:0 16px;gap:10px}
+    .hdr-right button[aria-label="Buscar"]::after{content:'Buscar';font-size:16px;color:var(--text-muted)}
+    .content{padding:8px 40px 48px;max-width:1240px}
+    .toast{bottom:32px;left:calc(50% + 116px)}
+    #t-ingresos,#t-presupuestos,#t-ahorros,#t-analisis,#t-casa,#t-escanear,#hogarBody.uno{max-width:720px}
+
+    /* Inicio y Hogar: dos columnas */
+    #t-resumen:not([style*="none"]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;grid-template-rows:auto auto auto 1fr;align-items:start}
+    #t-resumen>*{grid-column:2}#inicioHero{grid-column:1!important}#salaryBanner{grid-column:1/-1!important}
+    #salaryBanner{grid-row:1}#inicioHero{grid-row:2/span 3}#alertsContainer{grid-row:2}#t-resumen>.pw{grid-row:3/span 2}
+    #t-resumen .pw .sec{margin-top:0!important}
+    .hcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start}
+    .hcols>div:last-child>.sec:first-child{margin-top:4px}
+    .hcols .tx-meta{flex-direction:column;align-items:flex-start}
+    .matrix-table th:last-child,.matrix-table td:last-child{padding-right:0!important}
+
+    /* Movimientos: lista y detalle al costado */
+    #t-gastos:not([style*="none"]),#t-credito:not([style*="none"]){display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);column-gap:56px;align-items:start}
+    #t-gastos>*,#t-credito>*{grid-column:1;min-width:0}
+    #dpane{display:block;grid-column:2!important;grid-row:1/span 12;position:sticky;top:88px;background:var(--card);border-radius:var(--R);padding:24px}
+    #dpane .bg{background:var(--white)}
+    #dpane .nada{color:var(--text-mid);font-size:14px;text-align:center;padding:40px 0}
+    .chips{flex-wrap:wrap;overflow:visible}
+    .tx-day-item[onclick],#catRows .cr{margin:0 -12px;padding-left:12px;padding-right:12px;border-radius:var(--r)}
+    .tx-day-item[onclick]:hover,#catRows .cr:hover,.hcols .cr:hover{background:var(--card)}
+    .tx-day-box{overflow:visible}
+    .tx-day-item.sel,.tx-day-item.sel:hover{background:var(--bg)}
+    #catRows .cbar{left:62px;right:12px}
+
+    /* Análisis: el año entero */
+    #t-anual:not([style*="none"]){display:flex!important;flex-direction:column}
+    #t-anual .ygrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+    #t-anual .ymonths{order:9;border:none!important;border-radius:0!important;max-width:720px}
+    #t-anual .ycats{border:none!important;border-radius:0!important}
+    #t-anual .ycats>div:first-child{padding:12px 0!important;border:none!important}#t-anual .ycats>div:first-child>div:first-child{font-size:20px!important}
+    #t-anual .mnav{justify-content:flex-start!important;gap:4px;margin-left:-12px}
+    .matrix-table{width:100%;font-variant-numeric:tabular-nums}
+    .matrix-table th,.matrix-table td{font-size:14px!important;padding:0 8px!important;height:44px;border:none!important;border-bottom:1px solid var(--border-light)!important;background:none!important}
+    .matrix-table .cat-col{padding-left:0!important;font-size:14px!important;font-weight:500;position:sticky!important;left:0;z-index:1;background:var(--white)!important;max-width:none!important}
+    .matrix-table .cat-col.sub{padding-left:24px!important;color:var(--text-mid)}
+    .matrix-table td.cur-month:not(.ov){color:var(--text);font-weight:600}
+    .matrix-table td[onclick]:hover{background:var(--bg)!important}
+    .matrix-table .total-row td{border-bottom:none!important;border-top:1px solid var(--text)!important;font-weight:600}
+
+    /* Modales: ventana centrada */
+    .mo{align-items:center}
+    .modal{border-radius:var(--R);animation:none;max-width:460px;padding:24px}
+    .modal .mh{display:none}
+    #mSearch{background:rgba(0,0,0,.4)!important;align-items:flex-start}
+    #mSearch>div{flex:none!important;max-width:600px!important;max-height:70vh;margin-top:10vh;border-radius:var(--R);overflow:hidden}
+  }
 </style>
 </head>
 <body>
@@ -1623,7 +1691,7 @@ onAuthStateChanged(auth, (user) => {
       <button class="marr" onclick="chY(1)">›</button>
     </div>
     <!-- yearly totals -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+    <div class="ygrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
       <div class="r-card" style="padding:14px">
         <div class="r-row" style="margin-bottom:6px">
           <div class="r-label">Gastado</div>
@@ -1655,7 +1723,7 @@ onAuthStateChanged(auth, (user) => {
       </div>
     </div>
     <!-- month by month table -->
-    <div style="background:var(--white);border-radius:var(--R);overflow:hidden;border:1px solid var(--border);margin-bottom:14px">
+    <div class="ymonths" style="background:var(--white);border-radius:var(--R);overflow:hidden;border:1px solid var(--border);margin-bottom:14px">
       <div style="display:grid;grid-template-columns:80px 1fr 1fr 1fr;padding:10px 14px;border-bottom:1px solid var(--border)">
         <div style="font-size:12px;font-weight:600;color:var(--text-muted);">Mes</div>
         <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-align:right">Ingresos</div>
@@ -1665,10 +1733,10 @@ onAuthStateChanged(auth, (user) => {
       <div id="annualRows"></div>
     </div>
     <!-- category x month spreadsheet table -->
-    <div style="background:var(--white);border-radius:var(--R);overflow:hidden;border:1px solid var(--border);margin-bottom:14px">
+    <div class="ycats" style="background:var(--white);border-radius:var(--R);overflow:hidden;border:1px solid var(--border);margin-bottom:14px">
       <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
         <div style="font-size:14px;font-weight:600">Por categoría</div>
-        <div style="font-size:12px;color:var(--text-muted)">Deslizá →</div>
+        <div id="ycatsNote" style="font-size:12px;color:var(--text-muted)">Deslizá →</div>
       </div>
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
         <div id="catMatrix"></div>
@@ -1873,6 +1941,7 @@ onAuthStateChanged(auth, (user) => {
 <div class="toast" id="toast"></div>
 
 <!-- FLOATING SCAN BUTTON -->
+<aside id="side"></aside>
 <nav class="bnav" aria-label="Navegación">
   <button type="button" class="bn" id="nt-inicio" onclick="goSlot('inicio')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></button>
   <button type="button" class="bn" id="nt-movs" onclick="goSlot('movs')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Movimientos</span></button>
@@ -2740,7 +2809,7 @@ function crDue(m,y){
 function renderAll(){
   document.getElementById('monthBtn').textContent=MOS[CM]+' '+CY;
   const sd2=document.getElementById('salDisp2');if(sd2)sd2.textContent=fmt(S.salary);
-  rSummary();rCatRows();rTxList();rIngresos();rCredit();rSavings();rBudget();rAnual();rCasa();popDebtLink();rAnalisis();rAlerts();rHogar();
+  rSummary();rCatRows();rTxList();rIngresos();rCredit();rSavings();rBudget();rAnual();rCasa();popDebtLink();rAnalisis();rAlerts();rHogar();refreshPane();
 }
 
 window.goToday=function(){
@@ -4417,6 +4486,8 @@ function openGastoDetail(id, isInst, instNum, instTotal){
       '<button class="btn bg" style="color:var(--red);border-color:var(--border);flex:1" onclick="closeM(&apos;mGastoDetail&apos;);delG(&apos;'+g.id+'&apos;)">Eliminar</button>'+
     '</div>';
 
+  _pane=[id,isInst,instNum,instTotal];
+  if(drawPane(html))return;
   document.getElementById('gastoDetailContent').innerHTML=html;
   openM('mGastoDetail');
 }
@@ -4459,7 +4530,8 @@ function toggleChipGroup(parentId, parentName){
 }
 
 function setCardF(id){cardFilt=id;filt='Crédito';rTxList();}
-function setF(c){filt=c;cardFilt='';rTxList();}
+function setF(c){_setF0(c);refreshPane();}
+function _setF0(c){filt=c;cardFilt='';rTxList();}
 
 // ============================================================
 // SAVINGS HISTORY TOGGLE
@@ -5709,6 +5781,7 @@ function mGastosFor(m, y) {
   catch(e) { CM=savCM; CY=savCY; return []; }
 }
 
+const _budU=c=>{const b=+c.budget||0;return c.budgetCur==='UYU'?b/XR:b;};
 function rAnual(){
   const yl=document.getElementById('yearLbl');if(!yl)return;
   yl.textContent=CY_annual;
@@ -5804,17 +5877,17 @@ function rAnual(){
       const groupData=activeMonths.map(m=>children.reduce((s,c)=>s+catMonthSpend(c.name,m),0));
       const groupTotal=groupData.reduce((s,v)=>s+v,0);
       if(groupTotal>0){
-        catRows.push({cat:p,data:groupData,total:groupTotal,isParent:true,budget:children.reduce((s,c)=>s+(+c.budget||0),0)});
+        catRows.push({cat:p,data:groupData,total:groupTotal,isParent:true,budget:children.reduce((s,c)=>s+_budU(c),0)});
         children.forEach(c=>{
           const data=activeMonths.map(m=>catMonthSpend(c.name,m));
           const total=data.reduce((s,v)=>s+v,0);
-          if(total>0)catRows.push({cat:c,data,total,isParent:false,isSub:true,budget:+c.budget||0});
+          if(total>0)catRows.push({cat:c,data,total,isParent:false,isSub:true,budget:_budU(c)});
         });
       }
     } else {
       const data=activeMonths.map(m=>catMonthSpend(p.name,m));
       const total=data.reduce((s,v)=>s+v,0);
-      if(total>0)catRows.push({cat:p,data,total,isParent:false,budget:+p.budget||0});
+      if(total>0)catRows.push({cat:p,data,total,isParent:false,budget:_budU(p)});
     }
   });
 
@@ -5824,7 +5897,9 @@ function rAnual(){
   const monthTotals=activeMonths.map((_,mi)=>catRows.filter(r=>!r.isParent).reduce((s,r)=>s+r.data[mi],0));
   const grandTotal=monthTotals.reduce((s,v)=>s+v,0);
 
-  // Build table HTML
+  // Build table HTML. En escritorio los montos van sin símbolo: la moneda se aclara una vez arriba
+  const desk=isDesk(),cf=v=>desk?fmt(v).replace(/^(-?)(?:\$U|USD) /,'$1'):fmt(v);
+  document.getElementById('ycatsNote').textContent=desk?'En '+(S.currency==='UYU'?'pesos':'USD')+'. Rojo: por encima del límite':'Deslizá →';
   let t=`<table class="matrix-table">`;
 
   // Header row
@@ -5841,24 +5916,24 @@ function rAnual(){
     const avg=nonZeroMonths>0?r.total/nonZeroMonths:0;
     const bu=r.budget;
     t+=`<tr>
-      <td class="cat-col${r.isSub?' sub':''}">${r.cat.name}</td>
+      <td class="cat-col${r.isSub?' sub':''}">${desk?'<span style="display:flex;align-items:center;gap:10px">'+renderCatIcon(r.cat,34)+hEsc(r.cat.name)+'</span>':r.cat.name}</td>
       ${r.data.map((v,mi)=>{
         const isOver=bu>0&&v>bu;
         const isCurMonth=activeMonths[mi]===CM&&CY_annual===CY;
         const mIdx=activeMonths[mi];
-        return `<td class="${v===0?'zero':''}${isOver?' ov':''}${isCurMonth?' cur-month':''}" ${v>0?'onclick="gotoFilteredGastos(\''+r.cat.name+'\','+mIdx+','+CY_annual+')" style="cursor:pointer"':''}>${v>0?fmt(v):'—'}</td>`;
+        return `<td class="${v===0?'zero':''}${isOver?' ov':''}${isCurMonth?' cur-month':''}" ${v>0?'onclick="gotoFilteredGastos(\''+r.cat.name+'\','+mIdx+','+CY_annual+')" style="cursor:pointer"':''}>${v>0?cf(v):'—'}</td>`;
       }).join('')}
-      <td class="avg">${avg>0?fmt(avg):'—'}</td>
-      <td style="font-weight:600">${r.total>0?fmt(r.total):'—'}</td>
+      <td class="avg">${avg>0?cf(avg):'—'}</td>
+      <td style="font-weight:600">${r.total>0?cf(r.total):'—'}</td>
     </tr>`;
   });
 
   // Total row
   t+=`<tr class="total-row">
     <td class="cat-col">Total gastos</td>
-    ${monthTotals.map((v,mi)=>'<td class="'+(activeMonths[mi]===CM&&CY_annual===CY?'cur-month':'')+'">'+fmt(v)+'</td>').join('')}
-    <td class="avg">${fmt(grandTotal/Math.max(1,activeMonths.length))}</td>
-    <td>${fmt(grandTotal)}</td>
+    ${monthTotals.map((v,mi)=>'<td class="'+(activeMonths[mi]===CM&&CY_annual===CY?'cur-month':'')+'">'+cf(v)+'</td>').join('')}
+    <td class="avg">${cf(grandTotal/Math.max(1,activeMonths.length))}</td>
+    <td>${cf(grandTotal)}</td>
   </tr>`;
 
   t+=`</table>`;
@@ -5896,9 +5971,12 @@ function tab(name,view){
   if(name==='hogar'){_hView=view||'inicio';_slot={inicio:'inicio',movs:'movs',mejoras:'ahorros'}[_hView];rHogar();}
   else _slot=SLOT_OF[name]||'mas';
   _space=name==='hogar'?'hogar':'personal';
+  if(name!==_tab)_pane=null;
+  _tab=name;
   TABS.forEach(t=>{const el=document.getElementById('t-'+t);if(el)el.style.display=t===name?'block':'none';});
   document.getElementById('globalMonthNav').style.display=MONTH_NAV_TABS.includes(name)&&view!=='mejoras'?'flex':'none';
   if(name==='anual')rAnual();
+  refreshPane();
   if(name==='analisis')rAnalisis();
   drawNav();
 }
@@ -5912,7 +5990,53 @@ function setSpace(sp){
   if(sp===_space)return;
   _space=sp;goSlot(_slot==='mas'?'inicio':_slot);window.scrollTo(0,0);
 }
+// ESCRITORIO
+const DESK=window.matchMedia('(min-width:1000px)');
+const isDesk=()=>DESK.matches;
+DESK.addEventListener('change',()=>{drawNav();renderAll();});
+const SIDE_IC={inicio:'<path d="M4 10l8-6 8 6v10H4z"/>',movs:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',ahorros:'<path d="M5 20V11M12 20V5M19 20v-6"/>',anual:'<path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/>',
+  pres:'<circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/>',ing:'<path d="M4 17l5-6 4 3 7-8M15 6h5v5"/>',scan:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/>',mej:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
+  aj:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+let _tab='resumen';
+function drawSide(){
+  const el=document.getElementById('side');if(!el)return;
+  const pi=document.getElementById('pasteInput');if(pi){pi.dataset.m=pi.dataset.m||pi.placeholder;pi.placeholder=isDesk()?'Hacé clic acá y pegá con ⌘V o Ctrl+V':pi.dataset.m;}
+  const hog=_space==='hogar'&&!!S.hogar,cur=hog?'h-'+_hView:_tab;
+  const sv=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0">'+SIDE_IC[k]+'</svg>';
+  const it=(k,l,fn,ids)=>'<button type="button" class="sl-i'+((ids||[]).includes(cur)?' on':'')+'"'+((ids||[]).includes(cur)?' aria-current="page"':'')+' onclick="'+fn+'">'+sv(k)+l+'</button>';
+  el.innerHTML=(S.hogar?'<div class="seg"><button type="button" class="chip'+(hog?'':' on')+'" onclick="setSpace(\'personal\')">Personal</button><button type="button" class="chip'+(hog?' on':'')+'" onclick="setSpace(\'hogar\')">Hogar</button></div>':'')
+    +'<button type="button" class="btn bp" id="sideAdd" title="Atajo: N" onclick="openAdd()">'+sv('plus')+'Nuevo gasto</button><nav aria-label="Principal">'
+    +(hog?it('inicio','Inicio',"tab('hogar','inicio')",['h-inicio'])+it('movs','Movimientos',"tab('hogar','movs')",['h-movs'])+it('mej','Mejoras',"tab('hogar','mejoras')",['h-mejoras'])+it('pres','Presupuesto','openHBud()')+it('msg','Resumen del mes','openHResumen()')
+      :it('inicio','Inicio',"goSlot('inicio')",['resumen'])+it('movs','Movimientos',"goSlot('movs')",['gastos','credito'])+it('ahorros','Ahorros',"goSlot('ahorros')",['ahorros'])+it('anual','Análisis',"tab('anual')",['anual','analisis'])+it('pres','Presupuestos',"tab('presupuestos')",['presupuestos'])+it('ing','Ingresos',"tab('ingresos')",['ingresos'])+it('scan','Escanear',"tab('escanear')",['escanear'])+(S.hogar?'':it('home','Gastos del hogar',"tab('hogar')",['hogar'])))
+    +'</nav><div class="foot">'+(hog?it('aj','Configurar hogar','openHConfig()'):it('aj','Ajustes',"openM('mAjustes')",['casa']))+'</div>';
+}
+// Detalle al costado de la lista. Si no hay lugar, sigue siendo un modal.
+let _pane=null;
+function paneHost(){return isDesk()&&(_tab==='gastos'||_tab==='credito')?document.getElementById('t-'+_tab):null;}
+function drawPane(html){
+  const h=paneHost();if(!h)return false;
+  let p=document.getElementById('dpane');if(!p){p=document.createElement('section');p.id='dpane';p.setAttribute('aria-label','Detalle del gasto');}
+  if(p.parentNode!==h)h.appendChild(p);
+  p.innerHTML=html||'<div class="nada">Elegí un gasto de la lista para ver el detalle.</div>';
+  h.querySelectorAll('.tx-day-item').forEach(x=>x.classList.toggle('sel',!!html&&!!_pane&&(x.getAttribute('onclick')||'').includes("'"+_pane[0]+"'")));
+  return true;
+}
+function refreshPane(){
+  if(!paneHost())return;
+  const id=_pane&&_pane[0],base=id&&id.includes('_rec_')?id.slice(0,id.indexOf('_rec_')):id;
+  if(id&&S.gastos.some(g=>g.id===base||g.id===id))openGastoDetail(..._pane);else{_pane=null;drawPane('');}
+}
+// Atajos: N carga un gasto, Enter lo guarda, Escape cierra
+document.addEventListener('keydown',e=>{
+  if(!isDesk()||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+  const auth=document.getElementById('authOverlay');if(auth&&getComputedStyle(auth).display!=='none')return;
+  const open=[...document.querySelectorAll('.mo:not(.hid)')].pop(),t=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+  if(e.key==='Escape'&&open){e.preventDefault();open.id==='mAsk'?askEnd(null):closeM(open.id);}
+  else if(e.key==='Enter'&&open&&open.id==='mHGasto'&&t.tagName!=='BUTTON'&&t.tagName!=='SELECT'){e.preventDefault();saveHGasto();}
+  else if((e.key==='n'||e.key==='N')&&!open&&!typing){e.preventDefault();openAdd();}
+});
 function drawNav(){
+  drawSide();
   const hog=_space==='hogar',on=!!S.hogar;
   ['inicio','movs','ahorros','mas'].forEach(k=>document.getElementById('nt-'+k).classList.toggle('on',k===_slot));
   document.querySelector('.bnav').classList.toggle('hog',hog);
@@ -7033,10 +7157,11 @@ function rHogar(){
   const lnk=(t,fn)=>'<button onclick="'+fn+'" class="link-btn">'+t+'</button>';
   const small='font-size:12px;padding:8px 12px;flex-shrink:0';
   let h='';
+  con.classList.toggle('uno',_hView!=='inicio');
   if(_hView!=='inicio'){con.innerHTML=_hView==='movs'?hMovsView(M):hMejorasView(ttl,lnk);return;}
 
   // Saldo + presupuesto
-  h+='<div class="hero-box"><div style="display:flex;justify-content:space-between;align-items:center"><div class="hero-l">'+(isPast?'Saldo al cierre':'Saldo común')+'</div>'+(isPast?'':lnk('Ajustar','openHSaldo()'))+'</div>'
+  h+='<div class="hcols"><div><div class="hero-box"><div style="display:flex;justify-content:space-between;align-items:center"><div class="hero-l">'+(isPast?'Saldo al cierre':'Saldo común')+'</div>'+(isPast?'':lnk('Ajustar','openHSaldo()'))+'</div>'
     +'<div class="hero-n"><span class="hero-v" id="hSaldoVal" style="'+(saldo<0?'color:var(--red)':'')+'">'+hFmt(saldo).replace(/(\$U|USD) /,'')+'</span><span style="font-size:20px;font-weight:600;color:var(--text-mid)">'+(H.cur==='UYU'?'$U':'USD')+'</span></div>'
     +(pendTot>0?'<span class="hero-s">Falta reintegrar '+hFmt(pendTot)+': quedarían '+hFmt(saldo-pendTot)+'</span>':'')
     +'<span class="hero-s" style="margin-bottom:8px">Gastado '+hFmt(M.spent)+(cfg.budget?' de '+hFmt(cfg.budget):', sin presupuesto')+'</span>'
@@ -7088,7 +7213,7 @@ function rHogar(){
   // Categorías: gastado contra presupuesto
   const sp0=Object.fromEntries(M.byCat),bd=cfg.buds||{};
   const rows=H.cats.concat(M.byCat.map(x=>x[0]).filter(c=>!H.cats.includes(c))).filter(c=>sp0[c]||bd[c]);
-  h+=ttl('Por categoría',lnk('Editar presupuesto','openHBud()'));
+  h+='</div><div>'+ttl('Por categoría',lnk('Editar presupuesto','openHBud()'));
   if(!rows.length)h+='<div style="font-size:12px;color:var(--text-muted);padding:0 2px">Sin presupuesto ni gastos este mes.</div>';
   else{
     h+='<div class="pw" style="margin:0"><div class="crs">';
@@ -7097,7 +7222,7 @@ function rHogar(){
     h+='</div></div>';
   }
 
-  h+='<button type="button" class="btn bg" style="width:100%;margin-top:22px" onclick="openHResumen()">Mandar resumen a '+hEsc(H.n2)+'</button>';
+  h+='<button type="button" class="btn bg" style="width:100%;margin-top:22px" onclick="openHResumen()">Mandar resumen a '+hEsc(H.n2)+'</button></div></div>';
   con.innerHTML=h;
 }
 
