@@ -192,6 +192,8 @@ onAuthStateChanged(auth, (user) => {
   .nav-tab{flex-shrink:0;padding:10px 13px 9px;font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;border:none;background:none;font-family:inherit;border-bottom:2px solid transparent;transition:all .15s;position:relative;bottom:-1px;white-space:nowrap}
   .nav-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
 
+  .nav-tabs.six{justify-content:space-between}.nav-tabs.six .nav-tab{padding-left:5px;padding-right:5px}
+
   .content{padding:14px}
 
   /* MONTH NAV */
@@ -1008,6 +1010,7 @@ onAuthStateChanged(auth, (user) => {
       <button class="mas-item" onclick="closeMas();tab('analisis')"><div style="width:32px;height:32px;border-radius:8px;background:#7c3aed15;border:1px solid #7c3aed25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><span>Análisis mensual</span></button>
       <button class="mas-item" onclick="closeMas();tab('anual')"><div style="width:32px;height:32px;border-radius:8px;background:#4772fa15;border:1px solid #4772fa25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4772fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span>Vista anual</span></button>
       <button class="mas-item" onclick="closeMas();tab('presupuestos')"><div style="width:32px;height:32px;border-radius:8px;background:#f9731615;border:1px solid #f9731625;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 1.93 11.07M4.93 4.93A10 10 0 0 0 3 12a10 10 0 0 0 4.07 8.07M12 2a10 10 0 0 1 7.07 17.07"/></svg></div><span>Presupuestos y categorías</span></button>
+      <button class="mas-item" onclick="closeMas();tab('hogar')"><div style="width:32px;height:32px;border-radius:8px;background:#ec489915;border:1px solid #ec489925;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>Gastos del hogar</span></button>
       <button class="mas-item" id="masCasa" style="display:none" onclick="closeMas();tab('casa')"><div style="width:32px;height:32px;border-radius:8px;background:#06b6d415;border:1px solid #06b6d425;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>Tracker Casa</span></button>
       <button class="mas-item" onclick="closeMas();openCards()"><div style="width:32px;height:32px;border-radius:8px;background:#4772fa15;border:1px solid #4772fa25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4772fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><span>Tarjetas</span></button>
       <button class="mas-item" onclick="closeMas();openM('mSheets')"><div style="width:32px;height:32px;border-radius:8px;background:#22c55e15;border:1px solid #22c55e25;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div><span id="sheetsBtnLbl">Conectar Google Sheets</span></button>
@@ -1101,6 +1104,146 @@ onAuthStateChanged(auth, (user) => {
   </div>
 </div>
 
+<!-- ===== HOGAR: modales ===== -->
+<div class="mo hid" id="mHGasto" onclick="overlayClose(event,'mHGasto')">
+  <div class="modal"><div class="mh"></div>
+    <div class="mt" id="hgTitle">Gasto del hogar</div>
+    <div class="fld" style="margin:10px 0 12px">
+      <div class="fl-row"><div class="fl">Monto</div><div class="mini-cur" id="cur-hgasto"><button class="mini-cur-btn" onclick="selTxCur('hgasto','USD',this)">USD</button><button class="mini-cur-btn" onclick="selTxCur('hgasto','UYU',this)">UYU</button></div></div>
+      <input type="number" inputmode="decimal" class="fi" id="hgAmt" placeholder="0" style="font-size:22px;font-weight:700;padding:12px">
+    </div>
+    <div class="fl" style="margin-bottom:6px">Categoría</div>
+    <div id="hgCats" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+    <div class="fl" style="margin-bottom:6px">¿De dónde salió la plata?</div>
+    <div id="hgPaid" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+    <div class="fr" style="margin-bottom:14px">
+      <div class="fld"><div class="fl">Detalle (opcional)</div><input type="text" class="fi" id="hgDesc" placeholder="Ej: Feria"></div>
+      <div class="fld"><div class="fl">Fecha</div><input type="date" class="fi" id="hgDate"></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn bp" style="flex:1" onclick="saveHGasto()">Guardar</button>
+      <button class="btn bg" onclick="closeM('mHGasto')">Cancelar</button>
+      <button class="btn bg" id="hgDel" style="color:var(--red);border-color:rgba(239,68,68,.2)" onclick="delHMov(_hEdit,'mHGasto')">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo hid" id="mHAporte" onclick="overlayClose(event,'mHAporte')">
+  <div class="modal"><div class="mh"></div>
+    <div class="mt" id="haTitle">Registrar aporte</div>
+    <div class="fr" style="margin:10px 0 10px">
+      <div class="fld">
+        <div class="fl-row"><div class="fl">Monto</div><div class="mini-cur" id="cur-haporte"><button class="mini-cur-btn" onclick="selTxCur('haporte','USD',this)">USD</button><button class="mini-cur-btn" onclick="selTxCur('haporte','UYU',this)">UYU</button></div></div>
+        <input type="number" inputmode="decimal" class="fi" id="haAmt" placeholder="0">
+      </div>
+      <div class="fld"><div class="fl">Fecha</div><input type="date" class="fi" id="haDate"></div>
+    </div>
+    <label id="haLinkRow" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;padding:10px 12px;background:var(--bg);border-radius:var(--r);cursor:pointer">
+      <input type="checkbox" id="haLink" style="width:18px;height:18px;margin-top:1px;flex-shrink:0;accent-color:#4772fa">
+      <span><span style="font-size:13px;font-weight:600;display:block">Sumarlo a mis gastos personales</span>
+      <span style="font-size:11px;color:var(--text-muted)">Aparece como un solo gasto en la categoría Hogar.</span></span>
+    </label>
+    <div style="display:flex;gap:8px">
+      <button class="btn bp" style="flex:1" onclick="saveHAporte()">Guardar</button>
+      <button class="btn bg" onclick="closeM('mHAporte')">Cancelar</button>
+      <button class="btn bg" id="haDel" style="color:var(--red);border-color:rgba(239,68,68,.2)" onclick="delHMov(_hEdit,'mHAporte')">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo hid" id="mHFijo" onclick="overlayClose(event,'mHFijo')">
+  <div class="modal"><div class="mh"></div>
+    <div class="mt" id="hfTitle">Nuevo gasto fijo</div>
+    <div class="ms">Aparece solo todos los meses y vos confirmás el monto.</div>
+    <div class="fr" style="margin-bottom:8px">
+      <div class="fld"><div class="fl">Nombre</div><input type="text" class="fi" id="hfName" placeholder="Ej: Gas"></div>
+      <div class="fld"><div class="fl">Categoría</div><select class="fi" id="hfCat"></select></div>
+    </div>
+    <div class="fld" style="margin-bottom:14px"><div class="fl" id="hfAmtLbl">Monto habitual (opcional)</div><input type="number" inputmode="decimal" class="fi" id="hfAmt" placeholder="0"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn bp" style="flex:1" onclick="saveHFijo()">Guardar</button>
+      <button class="btn bg" onclick="closeM('mHFijo')">Cancelar</button>
+      <button class="btn bg" id="hfDel" style="color:var(--red);border-color:rgba(239,68,68,.2)" onclick="delHFijo()">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo hid" id="mHMejora" onclick="overlayClose(event,'mHMejora')">
+  <div class="modal"><div class="mh"></div>
+    <div class="mt">Mejora de la casa</div>
+    <div class="ms">Queda en un registro aparte. No toca la cuenta común ni los gastos del mes.</div>
+    <div class="fld" style="margin-bottom:8px"><div class="fl">¿Qué fue?</div><input type="text" class="fi" id="hmDesc" placeholder="Ej: Techo del parrillero"></div>
+    <div class="fr" style="margin-bottom:10px">
+      <div class="fld">
+        <div class="fl-row"><div class="fl">Monto</div><div class="mini-cur" id="cur-hmejora"><button class="mini-cur-btn" onclick="selTxCur('hmejora','USD',this)">USD</button><button class="mini-cur-btn" onclick="selTxCur('hmejora','UYU',this)">UYU</button></div></div>
+        <input type="number" inputmode="decimal" class="fi" id="hmAmt" placeholder="0">
+      </div>
+      <div class="fld"><div class="fl">Fecha</div><input type="date" class="fi" id="hmDate"></div>
+    </div>
+    <div class="fl" style="margin-bottom:6px">¿Quién la pagó?</div>
+    <div id="hmWho" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn bp" style="flex:1" onclick="saveHMejora()">Guardar</button>
+      <button class="btn bg" onclick="closeM('mHMejora')">Cancelar</button>
+      <button class="btn bg" id="hmDel" style="color:var(--red);border-color:rgba(239,68,68,.2)" onclick="delHMov(_hEdit,'mHMejora')">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo hid" id="mHSaldo" onclick="overlayClose(event,'mHSaldo')">
+  <div class="modal"><div class="mh"></div>
+    <div class="mt">Ajustar saldo</div>
+    <div class="ms">Poné lo que dice el banco hoy. La diferencia queda anotada como ajuste.</div>
+    <div class="fld" style="margin-bottom:14px"><div class="fl" id="hsLbl">Saldo real</div><input type="number" inputmode="decimal" class="fi" id="hsAmt" placeholder="0"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn bp" style="flex:1" onclick="saveHSaldo()">Guardar</button>
+      <button class="btn bg" onclick="closeM('mHSaldo')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo hid" id="mHResumen" onclick="overlayClose(event,'mHResumen')">
+  <div class="modal"><div class="mh"></div>
+    <div class="mt" id="hrTitle">Resumen del mes</div>
+    <div class="ms">Podés editarlo antes de mandarlo. No incluye los sueldos.</div>
+    <textarea class="fi" id="hrText" style="min-height:260px;line-height:1.5;resize:vertical;margin-bottom:12px"></textarea>
+    <div style="display:flex;gap:8px">
+      <button class="btn bgn" style="flex:1" onclick="sendHResumen()">Mandar por WhatsApp</button>
+      <button class="btn bg" onclick="copyHResumen()">Copiar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo hid" id="mHConfig" onclick="overlayClose(event,'mHConfig')">
+  <div class="modal"><div class="mh"></div>
+    <div class="mt">Configurar el hogar</div>
+    <div class="ms" id="hcSub"></div>
+    <div class="fr" style="margin-bottom:8px">
+      <div class="fld"><div class="fl">Tu nombre</div><input type="text" class="fi" id="hcN1" oninput="updHSplit()"></div>
+      <div class="fld"><div class="fl">Tu pareja</div><input type="text" class="fi" id="hcN2" placeholder="Nombre" oninput="updHSplit()"></div>
+    </div>
+    <div class="fr" style="margin-bottom:8px">
+      <div class="fld">
+        <div class="fl-row"><div class="fl">Tu sueldo</div><div class="mini-cur" id="cur-hsal1"><button class="mini-cur-btn" onclick="selTxCur('hsal1','USD',this);updHSplit()">USD</button><button class="mini-cur-btn" onclick="selTxCur('hsal1','UYU',this);updHSplit()">UYU</button></div></div>
+        <input type="number" inputmode="decimal" class="fi" id="hcS1" placeholder="0" oninput="updHSplit()">
+      </div>
+      <div class="fld">
+        <div class="fl-row"><div class="fl">Su sueldo</div><div class="mini-cur" id="cur-hsal2"><button class="mini-cur-btn" onclick="selTxCur('hsal2','USD',this);updHSplit()">USD</button><button class="mini-cur-btn" onclick="selTxCur('hsal2','UYU',this);updHSplit()">UYU</button></div></div>
+        <input type="number" inputmode="decimal" class="fi" id="hcS2" placeholder="0" oninput="updHSplit()">
+      </div>
+    </div>
+    <div class="fr" style="margin-bottom:10px">
+      <div class="fld"><div class="fl">Presupuesto mensual</div><input type="number" inputmode="decimal" class="fi" id="hcBud" placeholder="0" oninput="updHSplit()"></div>
+      <div class="fld"><div class="fl">Moneda de la cuenta</div><select class="fi" id="hcCur" onchange="updHSplit()"><option value="UYU">Pesos (UYU)</option><option value="USD">Dólares (USD)</option></select></div>
+    </div>
+    <div class="alert-banner" id="hcSplit" style="margin:0 0 14px"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn bp" style="flex:1" onclick="saveHConfig()">Guardar</button>
+      <button class="btn bg" onclick="closeM('mHConfig')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
 <!-- AUTH OVERLAY -->
 <div class="auth-overlay" id="authOverlay">
   <div class="auth-logo" style="font-size:0">
@@ -1142,6 +1285,7 @@ onAuthStateChanged(auth, (user) => {
   <div class="nav-tabs">
     <button class="nav-tab on" id="nt-resumen" onclick="tab('resumen')">Resumen</button>
     <button class="nav-tab" id="nt-gastos" onclick="tab('gastos')">Gastos</button>
+    <button class="nav-tab" id="nt-hogar" style="display:none" onclick="tab('hogar')">Hogar</button>
     <button class="nav-tab" id="nt-credito" onclick="tab('credito')">Crédito</button>
     <button class="nav-tab" id="nt-ahorros" onclick="tab('ahorros')">Ahorros</button>
     <button class="nav-tab" id="nt-mas" onclick="openMas()">Más ›</button>
@@ -1557,6 +1701,9 @@ onAuthStateChanged(auth, (user) => {
 
   </div>
 
+  <!-- HOGAR -->
+  <div id="t-hogar" style="display:none"><div id="hogarBody"></div></div>
+
   <!-- CASA -->
   <div id="t-casa" style="display:none">
     <!-- Top cards: Con/Sin escrituras -->
@@ -1693,6 +1840,7 @@ onAuthStateChanged(auth, (user) => {
 
 <!-- FLOATING SCAN BUTTON -->
 <div id="fabMenu" style="display:none;position:fixed;bottom:96px;right:20px;z-index:40;flex-direction:column;gap:8px;align-items:flex-end">
+  <button id="fabHogar" onclick="closeFab();openHGasto()" style="display:none;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#ec489915;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>Gasto del hogar</span></button>
   <button onclick="closeFab();tab('escanear')" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#4b556315;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div><span>Escanear recibo</span></button>
   <button onclick="closeFab();openQuickAdd()" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#4772fa15;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4772fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span>Gasto rápido</span></button>
   <button onclick="closeFab();openQuickSaving()" style="display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:24px;padding:9px 16px 9px 12px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--text)"><div style="width:26px;height:26px;border-radius:8px;background:#16a34a15;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/></svg></div><span>Ahorro rápido</span></button>
@@ -1881,8 +2029,8 @@ let _saveTimer = null;
 // Cada dispositivo combina sus cambios con los de la nube, ítem por ítem,
 // en vez de reemplazar la lista entera (que hacía que un dispositivo pisara al otro).
 // ============================================================
-const MERGE_KEYS=['gastos','ingresos','debts','cards','goals','categories'];
-const RECORD_KEYS=['gastos','ingresos','debts']; // registros: en la primera sincronización siempre se suman
+const MERGE_KEYS=['gastos','ingresos','debts','cards','goals','categories','hogarMovs'];
+const RECORD_KEYS=['gastos','ingresos','debts','hogarMovs']; // registros: en la primera sincronización siempre se suman
 const SYNC_META=new Set(['_del','_su']);
 function _itemKey(it){return it&&it.id!=null?String(it.id):(it&&it.name!=null?'n:'+it.name:JSON.stringify(it));}
 function _jsonNoU(it){if(!it||typeof it!=='object')return JSON.stringify(it);const {_u,...rest}=it;return JSON.stringify(rest);}
@@ -2032,6 +2180,7 @@ function ensureDefaults() {
   if (S.apiKey) localStorage.setItem('mg_apikey', S.apiKey);
   if (!S.crMode) S.crMode = 'consumo';
   if (!S.debts) S.debts = [];
+  if (!S.hogarMovs) S.hogarMovs = [];
   if (!S.analyses) S.analyses = {};
   if (!S.dismissedAlerts) S.dismissedAlerts = {};
   if (!S.salaryCredited) S.salaryCredited = {};
@@ -2218,7 +2367,8 @@ function mGastos(){
   const recurringDue=S.gastos.filter(g=>g.recurring&&g.payType!=='credit').map(g=>{
     const start=new Date(g.date+'T12:00:00');
     const startM=start.getMonth(),startY=start.getFullYear();
-    if(CY>startY||(CY===startY&&CM>=startM)){
+    const ended=g.endDate&&_ymKey(CM,CY)>g.endDate.slice(0,7); // el mes de la fecha de fin todavía cuenta
+    if(!ended&&(CY>startY||(CY===startY&&CM>=startM))){
       // Check not already manually added this month
       const virtDate=`${CY}-${String(CM+1).padStart(2,'0')}-${String(start.getDate()).padStart(2,'0')}`;
       return withRecAmount({...g,date:virtDate,_isRecurring:true,id:g.id+'_rec_'+CY+'_'+CM},g,CM,CY);
@@ -2537,7 +2687,7 @@ function renderAll(){
   const btnHoy=document.getElementById('btnHoy');
   if(btnHoy)btnHoy.style.display=(CM===now.getMonth()&&CY===now.getFullYear())?'none':'inline-block';
   const sd2=document.getElementById('salDisp2');if(sd2)sd2.textContent=fmt(S.salary);
-  rSummary();rCatRows();rTxList();rIngresos();rCredit();rSavings();rBudget();rAnual();rCasa();popDebtLink();rAnalisis();rAlerts();
+  rSummary();rCatRows();rTxList();rIngresos();rCredit();rSavings();rBudget();rAnual();rCasa();popDebtLink();rAnalisis();rAlerts();rHogar();
 }
 
 window.goToday=function(){
@@ -5761,10 +5911,10 @@ function overlayClose(e,id){if(e.target===e.currentTarget)closeM(id);}
 function openMas(){openM('mMas');}
 function closeMas(){closeM('mMas');}
 
-const TABS=['resumen','gastos','escanear','ingresos','credito','ahorros','anual','analisis','presupuestos','casa'];
-const NAV_TABS_DIRECT=['resumen','gastos','credito','ahorros'];
+const TABS=['resumen','gastos','escanear','ingresos','credito','ahorros','anual','analisis','presupuestos','casa','hogar'];
+const NAV_TABS_DIRECT=['resumen','gastos','hogar','credito','ahorros'];
 // Tabs that use the global month nav
-const MONTH_NAV_TABS=['resumen','gastos','ingresos','credito','ahorros','presupuestos'];
+const MONTH_NAV_TABS=['resumen','gastos','hogar','ingresos','credito','ahorros','presupuestos'];
 
 function tab(name){
   TABS.forEach(t=>{const el=document.getElementById('t-'+t);if(el)el.style.display=t===name?'block':'none';});
@@ -6764,6 +6914,374 @@ document.addEventListener('click', function(e) {
     _iconPickerOpen = null;
   }
 });
+
+// ============================================================
+// HOGAR — cuenta de gastos compartida
+// S.hogar: configuración {n1,n2,cur,cats,fijos,hist}. Persona 1 = dueña de la cuenta de la app.
+//   hist: [{from:'YYYY-MM',s1,c1,s2,c2,pct1,budget}] → cambiar sueldos o presupuesto no toca meses anteriores
+// S.hogarMovs: movimientos. amt siempre en la moneda de la cuenta común (S.hogar.cur), salvo mejoras.
+//   gasto  {cat,desc,paid:'cuenta'|'p1'|'p2',reint:fecha|null,fijoId}
+//   aporte {who,gastoId}   ajuste {amt con signo}   mejora {who,desc,origAmount,origCur}
+// ============================================================
+const H_CATS=['Súper','Luz','Agua','Internet','Apps','Perros','Otros'];
+const H_COLS=['#4772fa','#f97316','#06b6d4','#a855f7','#ec4899','#22c55e','#6b7280','#eab308','#ef4444'];
+let _hEdit=null,_hCat='',_hPaid='cuenta',_hWho='p1',_hFijoEdit=null;
+function hEsc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function hToday(){const d=new Date();return _ymKey(d.getMonth(),d.getFullYear())+'-'+String(d.getDate()).padStart(2,'0');}
+function hFmtC(n,cur){n=Math.round(+n||0);return (n<0?'−':'')+(cur==='UYU'?'$U ':'USD ')+Math.abs(n).toLocaleString('es-UY');}
+function hFmt(n){return hFmtC(n,S.hogar.cur);}
+function hConv(n,from,to){n=+n||0;return from===to?n:(from==='USD'?n*XR:n/XR);}
+function hRound(n){return Math.round(n*100)/100;}
+function hName(w){return w==='p1'?S.hogar.n1:w==='p2'?S.hogar.n2:'Cuenta común';}
+function hMovs(){return S.hogarMovs||[];}
+function hCfg(ym){let e=null;(S.hogar.hist||[]).forEach(h=>{if(h.from<=ym)e=h;});return e||(S.hogar.hist||[])[0];}
+// Lo que pone cada uno; p2 se calcula por diferencia para que siempre sume el total
+function hSplit(total,pct1){const p1=Math.round(total*pct1);return {p1,p2:Math.round(total)-p1};}
+function hDateFor(){ // fecha por defecto según el mes que se está viendo
+  const v=_ymKey(CM,CY),c=curYM();
+  if(v===c)return hToday();
+  return v<c?v+'-'+String(new Date(CY,CM+1,0).getDate()).padStart(2,'0'):v+'-01';
+}
+function hSaldo(ym){ // saldo de la cuenta común al cierre del mes
+  const end=ym+'-31';
+  return hMovs().reduce((s,m)=>{
+    if((m.t==='aporte'||m.t==='ajuste')&&m.date<=end)return s+(+m.amt);
+    if(m.t==='gasto'){
+      if(m.paid==='cuenta')return m.date<=end?s-m.amt:s;
+      if(m.reint&&m.reint<=end)return s-m.amt;
+    }
+    return s;
+  },0);
+}
+function hMonth(ym){
+  const ms=hMovs().filter(m=>m.t!=='mejora'&&(m.date||'').startsWith(ym));
+  const gastos=ms.filter(m=>m.t==='gasto');
+  const ap=w=>ms.filter(m=>m.t==='aporte'&&m.who===w).reduce((s,m)=>s+m.amt,0);
+  const byCat={};gastos.forEach(m=>{byCat[m.cat]=(byCat[m.cat]||0)+m.amt;});
+  return {ms,gastos,spent:gastos.reduce((s,m)=>s+m.amt,0),a1:ap('p1'),a2:ap('p2'),byCat:Object.entries(byCat).sort((a,b)=>b[1]-a[1])};
+}
+function hPend(ym){return hMovs().filter(m=>m.t==='gasto'&&m.paid!=='cuenta'&&!m.reint&&m.date<=ym+'-31');}
+function hCatDot(cat,sz){
+  const i=Math.max(0,(S.hogar.cats||[]).indexOf(cat)),col=H_COLS[i%H_COLS.length];sz=sz||34;
+  return '<div style="width:'+sz+'px;height:'+sz+'px;border-radius:9px;background:'+col+'15;border:1.5px solid '+col+'30;color:'+col+';display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0">'+hEsc((cat||'?')[0].toUpperCase())+'</div>';
+}
+function hSetCur(key,cur){
+  txCur[key]=cur;
+  document.getElementById('cur-'+key).querySelectorAll('.mini-cur-btn').forEach(b=>{b.className='mini-cur-btn'+(b.textContent===cur?(cur==='UYU'?' on-uyu':' on'):'');});
+}
+function hVal(id){return document.getElementById(id).value.trim();}
+function hSet(id,v){document.getElementById(id).value=v;}
+function hShow(id,on){document.getElementById(id).style.display=on?'':'none';}
+function hId(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+
+function updHogarNav(){
+  const on=!!S.hogar;
+  const nt=document.getElementById('nt-hogar'),fb=document.getElementById('fabHogar');
+  if(nt){nt.style.display=on?'':'none';nt.parentNode.classList.toggle('six',on);}
+  if(fb)fb.style.display=on?'flex':'none';
+}
+
+function rHogar(){
+  updHogarNav();
+  const con=document.getElementById('hogarBody');if(!con)return;
+  if(!S.hogar){
+    con.innerHTML='<div class="r-card" style="padding:22px 18px;text-align:center"><div style="font-size:17px;font-weight:700;margin-bottom:6px">Gastos del hogar</div>'
+      +'<div style="font-size:13px;color:var(--text-mid);line-height:1.6;margin-bottom:16px">Una cuenta común para los gastos compartidos. Cada uno pone en proporción a su sueldo y acá ves cuánto entró, en qué se fue y cuánto queda.</div>'
+      +'<button class="btn bp" style="width:100%" onclick="openHConfig()">Configurar</button></div>';
+    return;
+  }
+  const H=S.hogar,ym=_ymKey(CM,CY),cfg=hCfg(ym),M=hMonth(ym),saldo=hSaldo(ym),pend=hPend(ym);
+  const pendTot=pend.reduce((s,m)=>s+m.amt,0),sp=hSplit(cfg.budget,cfg.pct1),isPast=ym<curYM();
+  const pct=cfg.budget>0?Math.min(M.spent/cfg.budget*100,100):0,over=M.spent-cfg.budget;
+  const ttl=(t,btn)=>'<div style="display:flex;justify-content:space-between;align-items:center;margin:18px 2px 8px"><div style="font-size:13px;font-weight:700">'+t+'</div>'+(btn||'')+'</div>';
+  const lnk=(t,fn)=>'<button onclick="'+fn+'" style="font-size:12px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;font-family:inherit;padding:6px 0">'+t+'</button>';
+  const small='font-size:12px;padding:8px 12px;flex-shrink:0';
+  let h='';
+
+  // Saldo + presupuesto
+  h+='<div class="r-card" style="padding:18px 16px"><div class="r-row"><div class="r-label">'+(isPast?'Saldo al cierre de '+MOS[CM].toLowerCase():'Saldo de la cuenta común')+'</div>'+(isPast?'':lnk('Ajustar','openHSaldo()'))+'</div>'
+    +'<div id="hSaldoVal" style="font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.1;margin-top:4px;color:'+(saldo<0?'var(--red)':'var(--text)')+'">'+hFmt(saldo)+'</div>'
+    +(pendTot>0?'<div class="r-sub">Falta reintegrar '+hFmt(pendTot)+': quedarían '+hFmt(saldo-pendTot)+'</div>':'')
+    +'<div style="display:flex;justify-content:space-between;font-size:12px;margin:16px 0 6px"><span style="font-weight:600">Gastado '+hFmt(M.spent)+'</span><span style="color:var(--text-muted)">de '+hFmt(cfg.budget)+'</span></div>'
+    +'<div class="pbb" style="margin:0"><div class="pbf'+(over>0?' ov':pct>85?' wa':'')+'" style="width:'+pct+'%"></div></div></div>';
+
+  const real=saldo-pendTot;
+  if(real<0&&!isPast){
+    const f=hSplit(-real,cfg.pct1);
+    h+='<div class="alert-banner"><strong>Faltan '+hFmt(-real)+' en la cuenta.</strong> En la misma proporción: '+hEsc(H.n1)+' '+hFmt(f.p1)+' y '+hEsc(H.n2)+' '+hFmt(f.p2)+'.</div>';
+  }else if(over>0)h+='<div class="alert-banner"><strong>Se pasaron '+hFmt(over)+'</strong> del presupuesto de '+MOS[CM].toLowerCase()+'.</div>';
+
+  h+='<div style="display:flex;gap:8px;margin-top:10px"><button class="btn bp" style="flex:1" onclick="openHGasto()">+ Gasto</button><button class="btn bg" style="flex:1;background:var(--white)" onclick="openHResumen()">Resumen para '+hEsc(H.n2)+'</button></div>';
+
+  // Aportes
+  h+=ttl('Aportes de '+MOS[CM].toLowerCase(),lnk('Configurar','openHConfig()'))+'<div class="tx-day-box">';
+  [['p1',cfg.pct1,sp.p1,M.a1],['p2',1-cfg.pct1,sp.p2,M.a2]].forEach(([w,pc,due,got])=>{
+    const left=due-got;
+    h+='<div class="tx-day-item" style="cursor:default"><div class="tx-info"><div class="tx-name">'+hEsc(hName(w))+' <span style="color:var(--text-muted);font-weight:500">'+Math.round(pc*100)+'%</span></div>'
+      +'<div class="tx-meta">'+(got>0?'Puso '+hFmt(got)+' de '+hFmt(due):'Le toca poner '+hFmt(due))+'</div></div>'
+      +(left>0.5?'<button class="btn bg" style="'+small+'" onclick="openHAporte(\''+w+'\')">Registrar</button>':'<span class="tx-badge tx-badge-save" style="font-size:11px">Listo</span>')+'</div>';
+  });
+  h+='</div>';
+
+  // Fijos
+  const fijos=(H.fijos||[]).filter(f=>f.from<=ym);
+  h+=ttl('Fijos del mes',lnk('+ Agregar','openHFijo()'));
+  if(!fijos.length)h+='<div style="font-size:12px;color:var(--text-muted);padding:0 2px">Sin gastos fijos cargados.</div>';
+  else{
+    h+='<div class="tx-day-box">';
+    fijos.forEach(f=>{
+      const mv=hMovs().find(m=>m.id==='hf_'+f.id+'_'+ym);
+      h+='<div class="tx-day-item" style="cursor:default"><div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer" onclick="openHFijo(\''+f.id+'\')">'+hCatDot(f.cat,30)+'<div class="tx-name">'+hEsc(f.name)+'</div></div>'
+        +(mv?'<div style="font-size:13px;font-weight:700;cursor:pointer" onclick="openHGasto(\''+mv.id+'\')">'+hFmt(mv.amt)+'</div><span class="tx-badge tx-badge-save">Pago</span>'
+          :'<input type="number" inputmode="decimal" class="fi" id="hfx_'+f.id+'" aria-label="Monto de '+hEsc(f.name)+'" placeholder="Monto" value="'+(f.last||'')+'" style="width:96px;text-align:right"><button class="btn bg" style="'+small+'" onclick="payHFijo(\''+f.id+'\')">Confirmar</button>')+'</div>';
+    });
+    h+='</div>';
+  }
+
+  // Reintegros
+  if(pend.length){
+    h+=ttl('Para reintegrar')+'<div class="tx-day-box">';
+    pend.forEach(m=>{h+='<div class="tx-day-item" style="cursor:default"><div class="tx-info"><div class="tx-name">'+hEsc(m.desc||m.cat)+' · '+hFmt(m.amt)+'</div><div class="tx-meta">Lo pagó '+hEsc(hName(m.paid))+' el '+fmtDateDisp(m.date)+'</div></div><button class="btn bg" style="'+small+'" onclick="reintH(\''+m.id+'\')">Reintegrado</button></div>';});
+    h+='</div>';
+  }
+
+  // Categorías
+  if(M.byCat.length){
+    const max=M.byCat[0][1];
+    h+=ttl('En qué se fue')+'<div class="pw" style="margin:0"><div class="crs">';
+    M.byCat.forEach(([c,v])=>{const col=H_COLS[Math.max(0,H.cats.indexOf(c))%H_COLS.length];
+      h+='<div class="cr">'+hCatDot(c,28)+'<div><div class="cn">'+hEsc(c)+'</div><div class="cbw"><div class="cbf" style="width:'+(v/max*100)+'%;background:'+col+'"></div></div></div><div class="ca">'+hFmt(v)+'</div></div>';});
+    h+='</div></div>';
+  }
+
+  // Movimientos
+  const ms=M.ms.slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));
+  h+=ttl('Movimientos');
+  if(!ms.length)h+='<div style="font-size:12px;color:var(--text-muted);padding:0 2px">Todavía no hay movimientos este mes.</div>';
+  else{
+    h+='<div class="tx-day-box">';
+    ms.forEach(m=>{
+      const g=m.t==='gasto',name=g?(m.desc||m.cat):m.t==='aporte'?'Aporte de '+hName(m.who):'Ajuste de saldo';
+      const fn=g?'openHGasto':m.t==='aporte'?'openHAporteEdit':'delHMov';
+      const meta=fmtDateDisp(m.date)+(g&&m.desc&&m.desc!==m.cat?' · '+m.cat:'')+(g&&m.paid!=='cuenta'?' · pagó '+hName(m.paid)+(m.reint?', reintegrado':''):'')+(m.origCur&&m.origCur!==H.cur?' · '+hFmtC(m.origAmount,m.origCur):'');
+      h+='<div class="tx-day-item" onclick="'+fn+'(\''+m.id+'\')">'+(g?hCatDot(m.cat):'<div style="width:34px;height:34px;border-radius:9px;background:rgba(34,197,94,.1);color:#16a34a;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">'+(m.t==='aporte'?'+':'±')+'</div>')
+        +'<div class="tx-info"><div class="tx-name">'+hEsc(name)+'</div><div class="tx-meta">'+hEsc(meta)+'</div></div><div class="tx-amt-val" style="'+(g?'':'color:#16a34a')+'">'+(!g&&m.amt>0?'+':'')+hFmt(m.amt)+'</div></div>';
+    });
+    h+='</div>';
+  }
+
+  // Mejoras (todas, no dependen del mes)
+  const mj=hMovs().filter(m=>m.t==='mejora').sort((a,b)=>b.date.localeCompare(a.date));
+  h+=ttl('Mejoras de la casa',lnk('+ Agregar','openHMejora()'));
+  if(!mj.length)h+='<div style="font-size:12px;color:var(--text-muted);padding:0 2px;line-height:1.5">Lo que cada uno pone en obras y arreglos, separado de los gastos del mes.</div>';
+  else{
+    const tot=w=>{const t={};mj.filter(m=>m.who===w).forEach(m=>{t[m.origCur]=(t[m.origCur]||0)+m.origAmount;});return Object.entries(t).map(([c,v])=>hFmtC(v,c)).join(' + ')||'—';};
+    h+='<div class="tx-day-box"><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)">'
+      +['p1','p2'].map((w,i)=>'<div style="padding:12px 14px;'+(i?'border-left:1px solid var(--border)':'')+'"><div class="r-label">'+hEsc(hName(w))+'</div><div style="font-size:14px;font-weight:700;margin-top:3px">'+tot(w)+'</div></div>').join('')+'</div>';
+    mj.forEach(m=>{h+='<div class="tx-day-item" onclick="openHMejora(\''+m.id+'\')"><div class="tx-info"><div class="tx-name">'+hEsc(m.desc)+'</div><div class="tx-meta">'+fmtDateDisp(m.date)+' · pagó '+hEsc(hName(m.who))+'</div></div><div class="tx-amt-val">'+hFmtC(m.origAmount,m.origCur)+'</div></div>';});
+    h+='</div>';
+  }
+  con.innerHTML=h+'<div style="height:80px"></div>';
+}
+
+// ---------- Gasto ----------
+function hChips(id,opts,cur,fn){
+  document.getElementById(id).innerHTML=opts.map(([v,l],i)=>'<button type="button" class="chip'+(v===cur?' on':'')+'" style="padding:8px 13px;font-size:12px" onclick="'+fn+'('+i+')">'+hEsc(l)+'</button>').join('')
+    +(id==='hgCats'?'<button type="button" class="chip" style="padding:8px 13px;font-size:12px;border-style:dashed" onclick="addHCat()">+ Otra</button>':'');
+}
+function hPaidOpts(){return [['cuenta','Cuenta común'],['p1',S.hogar.n1],['p2',S.hogar.n2]];}
+function hDrawGasto(){hChips('hgCats',S.hogar.cats.map(c=>[c,c]),_hCat,'pickHCat');hChips('hgPaid',hPaidOpts(),_hPaid,'pickHPaid');}
+function pickHCat(i){_hCat=S.hogar.cats[i];hDrawGasto();}
+function pickHPaid(i){_hPaid=hPaidOpts()[i][0];hDrawGasto();}
+function addHCat(){
+  const n=(prompt('Nombre de la categoría')||'').trim();if(!n)return;
+  const ex=S.hogar.cats.find(c=>c.toLowerCase()===n.toLowerCase());
+  if(!ex){S.hogar.cats.push(n);save();}
+  _hCat=ex||n;hDrawGasto();
+}
+function openHGasto(id){
+  if(!S.hogar){tab('hogar');return;}
+  const m=id?hMovs().find(x=>x.id===id):null;_hEdit=m?m.id:null;
+  document.getElementById('hgTitle').textContent=m?'Editar gasto':'Gasto del hogar';
+  hSetCur('hgasto',m?m.origCur:S.hogar.cur);
+  hSet('hgAmt',m?m.origAmount:'');hSet('hgDesc',m?m.desc||'':'');hSet('hgDate',m?m.date:hDateFor());
+  _hCat=m?m.cat:S.hogar.cats[0];_hPaid=m?m.paid:'cuenta';
+  hShow('hgDel',!!m);hDrawGasto();openM('mHGasto');
+  if(!m)setTimeout(()=>document.getElementById('hgAmt').focus(),60);
+}
+// Monto en la moneda de la cuenta. Al editar sin tocar el monto se conserva el tipo de cambio original.
+function hMoney(v,cur,old){
+  if(old&&old.origAmount===v&&old.origCur===cur)return {amt:old.amt,origAmount:v,origCur:cur};
+  return {amt:hRound(hConv(v,cur,S.hogar.cur)),origAmount:v,origCur:cur};
+}
+function hPut(m){const i=S.hogarMovs.findIndex(x=>x.id===m.id);if(i>=0)S.hogarMovs[i]=m;else S.hogarMovs.push(m);}
+function saveHGasto(){
+  const v=parseFloat(hVal('hgAmt')),date=hVal('hgDate');
+  if(!(v>0)){toast('Ingresá un monto');return;}
+  if(!date){toast('Ingresá una fecha');return;}
+  const old=_hEdit?hMovs().find(x=>x.id===_hEdit):null;
+  const m={...(old||{id:hId('hg_'),t:'gasto'}),...hMoney(v,txCur.hgasto,old),cat:_hCat,desc:hVal('hgDesc'),date,paid:_hPaid};
+  m.reint=old&&old.paid===_hPaid?old.reint||null:null;
+  hPut(m);save();closeM('mHGasto');renderAll();
+  toast(_hPaid==='cuenta'?'Gasto guardado ✓':'Guardado ✓ Queda para reintegrar');
+}
+function reintH(id){
+  const m=hMovs().find(x=>x.id===id);if(!m)return;
+  if(!confirm('¿Ya le devolvieron '+hFmt(m.amt)+' a '+hName(m.paid)+' desde la cuenta común?'))return;
+  m.reint=hToday()<m.date?m.date:hToday();save();renderAll();toast('Reintegro registrado ✓');
+}
+function delHMov(id,modal){
+  const m=hMovs().find(x=>x.id===id);if(!m)return;
+  if(!confirm(m.t==='ajuste'?'¿Eliminar este ajuste de saldo?':m.gastoId?'¿Eliminar este aporte? También se borra de tus gastos personales.':'¿Eliminar este movimiento?'))return;
+  S.hogarMovs=S.hogarMovs.filter(x=>x.id!==id);
+  if(m.gastoId)S.gastos=S.gastos.filter(g=>g.id!==m.gastoId);
+  save();if(modal)closeM(modal);renderAll();toast('Eliminado');
+}
+
+// ---------- Aportes ----------
+let _haWho='p1';
+function openHAporteEdit(id){openHAporte(null,id);}
+function openHAporte(who,id){
+  const m=id?hMovs().find(x=>x.id===id):null;_hEdit=m?m.id:null;_haWho=m?m.who:who;
+  document.getElementById('haTitle').textContent='Aporte de '+hName(_haWho);
+  const ym=_ymKey(CM,CY),cfg=hCfg(ym),M=hMonth(ym);
+  hSetCur('haporte',m?m.origCur:S.hogar.cur);
+  hSet('haAmt',m?m.origAmount:Math.max(0,Math.round(hSplit(cfg.budget,cfg.pct1)[_haWho]-(_haWho==='p1'?M.a1:M.a2)))||'');
+  hSet('haDate',m?m.date:hDateFor());
+  document.getElementById('haLink').checked=m?!!m.gastoId:true;
+  hShow('haLinkRow',_haWho==='p1');hShow('haDel',!!m);openM('mHAporte');
+}
+function hLinkCat(){ // categoría personal donde cae el aporte propio
+  let c=S.categories.find(x=>getCatId(x)===S.hogar.linkCat)||S.categories.find(x=>x.name.toLowerCase()==='hogar');
+  if(!c){c={id:'cat_hogar',name:'Hogar',icon:'home',color:'#06b6d4',budget:0,parentId:null};S.categories.push(c);popCats();}
+  S.hogar.linkCat=getCatId(c);return c.name;
+}
+function saveHAporte(){
+  const v=parseFloat(hVal('haAmt')),date=hVal('haDate');
+  if(!(v>0)){toast('Ingresá un monto');return;}
+  if(!date){toast('Ingresá una fecha');return;}
+  const old=_hEdit?hMovs().find(x=>x.id===_hEdit):null,cur=txCur.haporte;
+  const m={...(old||{id:hId('ha_'),t:'aporte',who:_haWho}),...hMoney(v,cur,old),date};
+  const link=_haWho==='p1'&&document.getElementById('haLink').checked;
+  let g=m.gastoId?S.gastos.find(x=>x.id===m.gastoId):null;
+  if(link){
+    const same=old&&old.origAmount===v&&old.origCur===cur;
+    if(!g){g={id:hId('hogar_'),desc:'Aporte cuenta común',category:hLinkCat(),note:'',payType:'debit',installments:1,recurring:false};S.gastos.push(g);}
+    g.date=date;
+    if(!same||g.amount==null)Object.assign(g,{amount:toUSD(v,cur),origAmount:v,origCur:cur,tcAtSave:cur==='UYU'?XR:null});
+    m.gastoId=g.id;
+  }else if(m.gastoId){S.gastos=S.gastos.filter(x=>x.id!==m.gastoId);delete m.gastoId;}
+  hPut(m);save();closeM('mHAporte');renderAll();toast('Aporte guardado ✓');
+}
+
+// ---------- Fijos ----------
+function openHFijo(id){
+  const f=id?S.hogar.fijos.find(x=>x.id===id):null;_hFijoEdit=f?f.id:null;
+  document.getElementById('hfTitle').textContent=f?'Editar gasto fijo':'Nuevo gasto fijo';
+  document.getElementById('hfAmtLbl').textContent='Monto habitual en '+S.hogar.cur+' (opcional)';
+  document.getElementById('hfCat').innerHTML=S.hogar.cats.map(c=>'<option>'+hEsc(c)+'</option>').join('');
+  hSet('hfName',f?f.name:'');hSet('hfAmt',f?f.last||'':'');hSet('hfCat',f?f.cat:'Otros');
+  hShow('hfDel',!!f);openM('mHFijo');
+}
+function saveHFijo(){
+  const name=hVal('hfName');if(!name){toast('Poné un nombre');return;}
+  const d={name,cat:hVal('hfCat')||S.hogar.cats[0],last:parseFloat(hVal('hfAmt'))||null};
+  const f=_hFijoEdit?S.hogar.fijos.find(x=>x.id===_hFijoEdit):null;
+  if(f)Object.assign(f,d);else S.hogar.fijos.push({id:hId('f'),from:_ymKey(CM,CY),...d});
+  save();closeM('mHFijo');renderAll();toast('Guardado ✓');
+}
+function delHFijo(){
+  if(!confirm('¿Eliminar este gasto fijo? Los pagos que ya registraste quedan.'))return;
+  S.hogar.fijos=S.hogar.fijos.filter(f=>f.id!==_hFijoEdit);save();closeM('mHFijo');renderAll();
+}
+function payHFijo(id){
+  const f=S.hogar.fijos.find(x=>x.id===id),v=parseFloat(hVal('hfx_'+id));
+  if(!(v>0)){toast('Ingresá el monto');document.getElementById('hfx_'+id).focus();return;}
+  // id fijo por mes: confirmarlo en dos dispositivos no lo duplica
+  hPut({id:'hf_'+id+'_'+_ymKey(CM,CY),t:'gasto',fijoId:id,cat:f.cat,desc:f.name,amt:v,origAmount:v,origCur:S.hogar.cur,date:hDateFor(),paid:'cuenta',reint:null});
+  f.last=v;save();renderAll();toast(f.name+' registrado ✓');
+}
+
+// ---------- Mejoras ----------
+function hDrawWho(){hChips('hmWho',hPaidOpts().slice(1),_hWho,'pickHWho');}
+function pickHWho(i){_hWho=['p1','p2'][i];hDrawWho();}
+function openHMejora(id){
+  const m=id?hMovs().find(x=>x.id===id):null;_hEdit=m?m.id:null;_hWho=m?m.who:'p1';
+  hSetCur('hmejora',m?m.origCur:S.hogar.cur);
+  hSet('hmDesc',m?m.desc:'');hSet('hmAmt',m?m.origAmount:'');hSet('hmDate',m?m.date:hToday());
+  hShow('hmDel',!!m);hDrawWho();openM('mHMejora');
+}
+function saveHMejora(){
+  const desc=hVal('hmDesc'),v=parseFloat(hVal('hmAmt')),date=hVal('hmDate');
+  if(!desc||!(v>0)||!date){toast('Completá qué fue, monto y fecha');return;}
+  hPut({id:_hEdit||hId('hm_'),t:'mejora',desc,origAmount:v,origCur:txCur.hmejora,date,who:_hWho});
+  save();closeM('mHMejora');renderAll();toast('Mejora guardada ✓');
+}
+
+// ---------- Saldo ----------
+function openHSaldo(){document.getElementById('hsLbl').textContent='Saldo real ('+S.hogar.cur+')';hSet('hsAmt','');openM('mHSaldo');}
+function saveHSaldo(){
+  const v=parseFloat(hVal('hsAmt'));if(isNaN(v)){toast('Ingresá el saldo');return;}
+  const dif=hRound(v-hSaldo(curYM()));
+  if(dif)S.hogarMovs.push({id:hId('hs_'),t:'ajuste',amt:dif,date:hToday()});
+  save();closeM('mHSaldo');renderAll();toast(dif?'Saldo ajustado ✓':'El saldo ya coincidía');
+}
+
+// ---------- Resumen para mandar ----------
+function hResumenText(){
+  const ym=_ymKey(CM,CY),cfg=hCfg(ym),M=hMonth(ym),pend=hPend(ym),H=S.hogar;
+  const nm=(CM+1)%12,nc=hCfg(_ymKey(nm,CM===11?CY+1:CY)),sp=hSplit(nc.budget,nc.pct1);
+  const L=['*Hogar · '+MOS[CM]+' '+CY+'*','','Gastamos '+hFmt(M.spent)+' de '+hFmt(cfg.budget)];
+  M.byCat.forEach(([c,v])=>L.push('• '+c+': '+hFmt(v)));
+  L.push('','Pusimos: '+H.n1+' '+hFmt(M.a1)+', '+H.n2+' '+hFmt(M.a2),'Queda en la cuenta: '+hFmt(hSaldo(ym)));
+  ['p1','p2'].forEach(w=>{const t=pend.filter(m=>m.paid===w).reduce((s,m)=>s+m.amt,0);if(t)L.push('Falta reintegrarle a '+hName(w)+': '+hFmt(t));});
+  L.push('','Para '+MOS[nm].toLowerCase()+' ponemos:','• '+H.n1+': '+hFmt(sp.p1),'• '+H.n2+': '+hFmt(sp.p2));
+  return L.join('\n');
+}
+function openHResumen(){document.getElementById('hrTitle').textContent='Resumen para '+S.hogar.n2;hSet('hrText',hResumenText());openM('mHResumen');}
+function sendHResumen(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('hrText').value),'_blank');}
+function copyHResumen(){
+  const t=document.getElementById('hrText');
+  const old=()=>{t.select();toast(document.execCommand('copy')?'Copiado ✓':'No se pudo copiar');};
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>toast('Copiado ✓'),old);else old();
+}
+
+// ---------- Configuración ----------
+function openHConfig(){
+  const H=S.hogar,c=H?hCfg(_ymKey(CM,CY)):null,has=hMovs().some(m=>m.t!=='mejora');
+  document.getElementById('hcSub').textContent=H?'Los cambios de sueldo y presupuesto valen desde '+MOS[CM].toLowerCase()+' '+CY+'. Los meses anteriores quedan como estaban.':'Con los sueldos se calcula qué porcentaje pone cada uno.';
+  hSet('hcN1',H?H.n1:((window._fbUser&&window._fbUser.displayName)||'').split(' ')[0]);hSet('hcN2',H?H.n2:'');
+  hSetCur('hsal1',c?c.c1:'USD');hSetCur('hsal2',c?c.c2:'UYU');
+  hSet('hcS1',c?c.s1:(+S.salary?Math.round(S.salary):''));hSet('hcS2',c?c.s2:'');
+  hSet('hcBud',c?c.budget:'');hSet('hcCur',H?H.cur:'UYU');
+  document.getElementById('hcCur').disabled=has; // con movimientos cargados no se puede cambiar
+  updHSplit();openM('mHConfig');
+}
+function hReadCfg(){
+  const s1=parseFloat(hVal('hcS1'))||0,s2=parseFloat(hVal('hcS2'))||0,c1=txCur.hsal1,c2=txCur.hsal2;
+  const a=hConv(s1,c1,'USD'),b=hConv(s2,c2,'USD');
+  return {s1,c1,s2,c2,pct1:a+b>0?a/(a+b):.5,budget:parseFloat(hVal('hcBud'))||0};
+}
+function updHSplit(){
+  const c=hReadCfg(),el=document.getElementById('hcSplit'),cur=hVal('hcCur');
+  if(!c.s1||!c.s2){el.textContent='Completá los dos sueldos para ver cuánto pone cada uno.';return;}
+  const sp=hSplit(c.budget,c.pct1),p=Math.round(c.pct1*100);
+  el.textContent=(hVal('hcN1')||'Vos')+' '+p+'%'+(c.budget?' ('+hFmtC(sp.p1,cur)+')':'')+' · '+(hVal('hcN2')||'Tu pareja')+' '+(100-p)+'%'+(c.budget?' ('+hFmtC(sp.p2,cur)+')':'');
+}
+function saveHConfig(){
+  const n1=hVal('hcN1'),n2=hVal('hcN2'),c=hReadCfg(),ym=_ymKey(CM,CY);
+  if(!n1||!n2){toast('Poné los dos nombres');return;}
+  if(!(c.s1>0)||!(c.s2>0)){toast('Completá los dos sueldos');return;}
+  if(!(c.budget>0)){toast('Poné el presupuesto del mes');return;}
+  if(!S.hogar)S.hogar={cats:H_CATS.slice(),hist:[],fijos:['Luz','Agua','Apps'].map(n=>({id:n.toLowerCase(),name:n,cat:n,last:null,from:ym}))};
+  const H=S.hogar;H.n1=n1;H.n2=n2;H.cur=hVal('hcCur');
+  const prev=H.hist.length?hCfg(ym):null;
+  // si los sueldos no cambiaron, se conserva el porcentaje (que no baile con el dólar)
+  if(prev&&['s1','c1','s2','c2'].every(k=>prev[k]===c[k]))c.pct1=prev.pct1;
+  if(!prev||JSON.stringify({...prev,from:0})!==JSON.stringify({from:0,...c}))
+    H.hist=H.hist.filter(x=>x.from!==ym).concat([{from:ym,...c}]).sort((a,b)=>a.from.localeCompare(b.from));
+  save();closeM('mHConfig');renderAll();tab('hogar');toast('Guardado ✓');
+}
 
 init();
 
