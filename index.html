@@ -565,7 +565,8 @@ onAuthStateChanged(auth, (user) => {
   .spaces{display:flex;gap:18px}
   .spaces button{background:none;border:none;min-height:44px;padding:0;font-size:20px;font-weight:600;color:#747a77;cursor:pointer}
   .spaces button.on{color:var(--text)}
-  #monthBtn{background:none;border:none;min-height:44px;padding:0 4px;font-size:16px;font-weight:500;color:var(--text-mid);cursor:pointer;white-space:nowrap}
+  #monthBtn{background:none;border:none;min-height:44px;padding:0 4px;font-size:16px;font-weight:600;color:var(--text);cursor:pointer;white-space:nowrap}
+  .hdr-mnav{padding:0;min-height:44px}.hdr-mnav .marr{color:var(--text-mid)}.hdr-mnav .marr:first-child{justify-content:flex-start}.hdr-mnav .marr:last-child{justify-content:flex-end}
   .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
   .mgrid button{min-height:48px;border:none;border-radius:var(--r);background:var(--bg);font-size:16px;font-weight:500;color:var(--text);cursor:pointer}
   .mgrid button.on{background:var(--accent);color:#fff}
@@ -594,7 +595,7 @@ onAuthStateChanged(auth, (user) => {
   .mini-cur{display:inline-flex;background:none;border:none;padding:0;border-radius:0}
   .mini-cur .mini-cur-btn,#curBtn{background:none;border:none;box-shadow:none;padding:4px 0;min-height:32px;font-size:14px;font-weight:600;color:var(--text-mid);cursor:pointer}
   .mini-cur .mini-cur-btn:not(.on):not(.on-uyu){display:none}
-  .mini-cur .mini-cur-btn::after,#curBtn::after,#monthBtn::after{content:'';display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 3px 3px 7px}
+  .mini-cur .mini-cur-btn::after,#curBtn::after{content:'';display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 3px 3px 7px}
   .mini-cur.off{pointer-events:none}.mini-cur.off .mini-cur-btn::after{display:none}
   #curBtn{font-size:20px;min-height:44px}
   .bulk-dup-extra>div:not(.mini-cur) .mini-cur-btn{background:var(--bg);color:var(--text-mid);border:none;min-height:36px;padding:0 12px!important;font-size:14px;border-radius:var(--pill)!important;box-shadow:none}
@@ -684,6 +685,9 @@ onAuthStateChanged(auth, (user) => {
   :focus-visible{outline:2px solid var(--text);outline-offset:2px}
   .add-amt:focus-visible,.atext:focus-visible,.fi:focus-visible{outline:none}
   .cr>:nth-child(4){display:none!important}
+  .cr,#catRows .cr:has(> :nth-child(4)){position:relative;min-height:72px;border-bottom:none;padding-bottom:8px}
+  .cbar{position:absolute;left:50px;right:0;bottom:8px;height:2px;border-radius:2px;background:var(--border-light);overflow:hidden}
+  .cbar i{display:block;height:100%;border-radius:2px;background:var(--text)}
   .tx-day{margin-bottom:0!important}.tx-day-lbl{margin:14px 0 0}.tx-day+.tx-day .tx-day-lbl{margin-top:16px}
   .btn,.content button[style*="1px solid"],.modal button[style*="1px solid"],.icon-sel-btn{border:none!important}
   .content button[style*="1px solid"],.modal button[style*="1px solid"]{border-radius:var(--pill)!important;min-height:36px;min-width:36px}
@@ -1394,13 +1398,18 @@ onAuthStateChanged(auth, (user) => {
       <div id="userGreeting" style="font-size:16px;font-weight:600;">Mis Gastos</div>
     </div>
     <div class="hdr-right">
-      <button type="button" id="monthBtn" onclick="openMonth()" aria-label="Cambiar mes"></button>
+
       <button onclick="openSearch()" aria-label="Buscar" style="width:40px;height:44px;margin-right:-10px;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--text-mid);transition:background .15s" title="Buscar">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
       </button>
     </div>
   </div>
 
+  <div class="hdr-mnav" id="globalMonthNav">
+    <button type="button" class="marr" aria-label="Mes anterior" onclick="chM(-1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>
+    <button type="button" id="monthBtn" onclick="openMonth()" title="Elegir otro mes"></button>
+    <button type="button" class="marr" aria-label="Mes siguiente" onclick="chM(1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>
+  </div>
 </div>
 
 <div class="content">
@@ -2710,7 +2719,7 @@ function crDue(m,y){
 // RENDER ALL
 // ============================================================
 function renderAll(){
-  document.getElementById('monthBtn').textContent=MOS[CM]+(CY===new Date().getFullYear()?'':' '+CY);
+  document.getElementById('monthBtn').textContent=MOS[CM]+' '+CY;
   const sd2=document.getElementById('salDisp2');if(sd2)sd2.textContent=fmt(S.salary);
   rSummary();rCatRows();rTxList();rIngresos();rCredit();rSavings();rBudget();rAnual();rCasa();popDebtLink();rAnalisis();rAlerts();rHogar();
 }
@@ -2856,6 +2865,8 @@ function rInicio(d){
       +(d.aho?row('Ahorros',d.aho,'− ',"tab('ahorros')"):'')+(d.deu?row('Deudas',d.deu,'− ',"tab('ahorros')"):'')
       +'</div>':'');
 }
+// Línea de 2 px: cuánto del presupuesto se usó. Roja solo si se pasó.
+function catBar(v,b){return b>0?'<div class="cbar"><i style="width:'+Math.min(100,v/b*100)+'%'+(v>b?';background:var(--red)':'')+'"></i></div>':'';}
 let _dayTot=[],_heroSub='',_dayOn=0;
 function pickDay(e){
   const b=e.currentTarget.getBoundingClientRect(),n=_dayTot.length-1,i=Math.min(n,Math.max(1,Math.ceil((e.clientX-b.left)/b.width*n)));
@@ -3009,7 +3020,7 @@ function rCatRows(){
   const debitGs=mGastos().filter(g=>(g.payType!=='credit'||g._isCardDebit)&&!g.isDebtPayment&&!g._isSaving);
   const creditDueGs=crDue(CM,CY);
 
-  const bSub=(v,b)=>'<div class="cbl">'+(b>0?(v>b?'Te pasaste por '+fmt(v-b):'Quedan '+fmt(b-v)):'Sin límite')+'</div>';
+  const bSub=(v,b)=>'<div class="cbl">'+(b>0?(v>b?'Te pasaste por '+fmt(v-b):'Quedan '+fmt(b-v)):'Sin límite')+'</div>'+catBar(v,b);
   const bVal=(v,b)=>'<div class="ca"'+(b>0&&v>b?' style="color:var(--red)"':'')+'>'+(v?fmt(v):'–')+(b>0?' de '+disp(b).toLocaleString('es-UY',{maximumFractionDigits:0}):'')+'</div>';
   function calcSpend(catName){
     const debit=debitGs.filter(g=>g.category===catName).reduce((s,g)=>s+(+g.amount),0);
@@ -5902,7 +5913,7 @@ function tab(name,view){
   else _slot=SLOT_OF[name]||'mas';
   _space=name==='hogar'?'hogar':'personal';
   TABS.forEach(t=>{const el=document.getElementById('t-'+t);if(el)el.style.display=t===name?'block':'none';});
-  document.getElementById('monthBtn').style.display=MONTH_NAV_TABS.includes(name)&&view!=='mejoras'?'':'none';
+  document.getElementById('globalMonthNav').style.display=MONTH_NAV_TABS.includes(name)&&view!=='mejoras'?'flex':'none';
   if(name==='anual')rAnual();
   if(name==='analisis')rAnalisis();
   drawNav();
@@ -7096,7 +7107,7 @@ function rHogar(){
   else{
     h+='<div class="pw" style="margin:0"><div class="crs">';
     rows.forEach(c=>{const v=sp0[c]||0,b=bd[c]||0,ov=b>0&&v>b;
-      h+='<div class="cr" style="cursor:pointer" onclick="_hFilt=S.hogar.cats['+H.cats.indexOf(c)+']||\'\';tab(\'hogar\',\'movs\')">'+hCatDot(c)+'<div><div class="cn">'+hEsc(c)+'</div><div class="cbl">'+(b>0?(ov?'Te pasaste por '+hFmt(v-b):'Quedan '+hFmt(b-v)):'Sin presupuesto')+'</div></div><div class="ca"'+(ov?' style="color:var(--red)"':'')+'>'+hFmt(v)+(b>0?' de '+b.toLocaleString('es-UY'):'')+'</div></div>';});
+      h+='<div class="cr" style="cursor:pointer" onclick="_hFilt=S.hogar.cats['+H.cats.indexOf(c)+']||\'\';tab(\'hogar\',\'movs\')">'+hCatDot(c)+'<div><div class="cn">'+hEsc(c)+'</div><div class="cbl">'+(b>0?(ov?'Te pasaste por '+hFmt(v-b):'Quedan '+hFmt(b-v)):'Sin presupuesto')+'</div>'+catBar(v,b)+'</div><div class="ca"'+(ov?' style="color:var(--red)"':'')+'>'+hFmt(v)+(b>0?' de '+b.toLocaleString('es-UY'):'')+'</div></div>';});
     h+='</div></div>';
   }
 
