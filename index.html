@@ -416,6 +416,67 @@ onAuthStateChanged(auth, (user) => {
   .cat-opt{display:flex;align-items:center;gap:12px;padding:10px 13px;background:var(--bg);border-radius:var(--r);cursor:pointer;border:1px solid transparent;transition:all .15s}
   .cat-opt:hover{border-color:var(--accent);background:var(--accent-light)}
 
+  /* TECLADO: el modal queda dentro de la parte visible */
+  .mo{padding-top:var(--vt,0px);padding-bottom:var(--kb,0px)}
+  .modal{max-height:min(90vh,calc(var(--vh,100vh) - 12px))}
+
+  /* CONTROL SEGMENTADO: cambia de contexto, no compite con la acción principal */
+  .seg{display:flex;background:#eeeef0;border-radius:10px;padding:3px}
+  .seg .chip{flex:1;border:none;background:transparent;border-radius:8px;padding:7px 18px;font-size:13px;color:var(--text-mid)}
+  .seg .chip.on{background:var(--white);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+  /* CARGA DE GASTO */
+  #mHGasto{background:var(--white);backdrop-filter:none;align-items:stretch}
+  .modal.add{display:flex;flex-direction:column;padding:0;border-radius:0;max-height:none;height:100%;overflow:hidden;animation:none}
+  .add-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;flex-shrink:0}
+  .add-top .icon-btn{width:44px;height:44px}
+  .add-mid{flex:1;display:flex;justify-content:center}
+  #hgTitle{font-size:16px;font-weight:700}
+  #hgMode{width:210px}
+  .add-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 18px 18px}
+  .add-amt{display:block;width:100%;border:none;outline:none;background:transparent;text-align:center;font-family:inherit;font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1.15;color:var(--text);padding:4px 0;caret-color:var(--accent);border-radius:0}
+  .add-amt::placeholder{color:#d1d5db}
+  .add-body .mini-cur-btn{padding:6px 14px;font-size:12px}
+  .add-body .mini-cur-btn.on,.add-body .mini-cur-btn.on-uyu{color:var(--text)}
+  .add-h{min-height:32px;display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--text-mid)}
+  .add-link{position:relative;color:var(--accent)}
+  .add-link button{background:none;border:none;font:inherit;color:inherit;cursor:pointer;padding:6px 0}
+  .add-cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+  .add-cats::-webkit-scrollbar{display:none}
+  .add-cats .chip{padding:10px 14px;font-size:13px}
+  .add-cats .chip.on{background:var(--accent-light);border-color:var(--accent);color:var(--accent)}
+  .agroup{margin-top:18px;border:1px solid var(--border);border-radius:var(--RL);overflow:hidden}
+  .arow{position:relative;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px;font-size:14px}
+  .arow+.arow{border-top:1px solid var(--border-light)}
+  .alab{font-weight:500;color:var(--text)}
+  .aval{flex:1;text-align:right;color:var(--text-mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rchev{color:var(--text-muted);flex-shrink:0}
+  .arow select,.arow input[type=date],.add-link select{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;border:none;font-size:16px}
+  .arow:focus-within{background:var(--bg)}
+  .atext{flex:1;min-width:0;border:none;outline:none;background:transparent;text-align:right;font-family:inherit;font-size:16px;color:var(--text);padding:12px 0}
+  .atext::placeholder{color:var(--text-muted);font-size:14px}
+  .asw{-webkit-appearance:none;appearance:none;width:44px;height:26px;border-radius:13px;background:#d1d5db;position:relative;cursor:pointer;transition:background .15s;flex-shrink:0}
+  .asw::after{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+  .asw:checked{background:var(--accent)}.asw:checked::after{transform:translateX(18px)}
+  .add-quiet{display:block;width:100%;background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:14px 0 4px}
+  .add-other{margin-top:18px;text-align:center;font-size:12px;color:var(--text-muted);line-height:2.4}
+  .add-other span{display:block}
+  .add-other button{background:none;border:none;font:inherit;font-weight:600;color:var(--text-mid);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 7px}
+  .add-foot{flex-shrink:0;padding:10px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--white);border-top:1px solid var(--border-light)}
+  .add-foot .btn{width:100%;padding:15px;font-size:15px;font-weight:700;border-radius:12px}
+  .kb .add-foot{padding:8px 18px}
+  .kb .add-h{margin-top:12px}
+  @media(min-width:481px){
+    #mHGasto{background:rgba(0,0,0,.4);align-items:center}
+    .modal.add{height:auto;max-height:min(760px,94vh);border-radius:16px}
+  }
+
+  /* Fechas nativas: mismo alto y ancho que el resto (en iPhone se salían) */
+  .fi{min-height:40px}
+  .fr{align-items:end}
+  input[type=date].fi{-webkit-appearance:none;appearance:none;max-width:100%;text-align:left}
+  input[type=date].fi::-webkit-date-and-time-value{text-align:left;margin:0}
+
   /* TOAST */
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1a1a1a;color:#fff;padding:9px 18px;border-radius:20px;font-size:12px;font-weight:600;z-index:300;white-space:nowrap;transition:transform .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
   .toast.sh{transform:translateX(-50%) translateY(0)}
@@ -1135,39 +1196,31 @@ onAuthStateChanged(auth, (user) => {
 </div>
 
 <div class="mo hid" id="mHGasto" onclick="overlayClose(event,'mHGasto')">
-  <div class="modal"><div class="mh"></div>
-    <div class="mt" id="hgTitle">Gasto del hogar</div>
-    <div id="hgDup" class="dup-note" style="display:none"></div>
-    <button type="button" id="hgMine" onclick="closeM('mHGasto')" style="display:none;font-size:12px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;font-family:inherit;padding:6px 0">No es del hogar, es mío</button>
-    <div id="hgMode" style="display:none;gap:6px;margin-top:8px"></div>
-    <div class="fld" style="margin:10px 0 12px">
-      <div class="fl-row"><div class="fl">Monto</div><div class="mini-cur" id="cur-hgasto"><button class="mini-cur-btn" onclick="selTxCur('hgasto','USD',this)">USD</button><button class="mini-cur-btn" onclick="selTxCur('hgasto','UYU',this)">UYU</button></div></div>
-      <input type="number" inputmode="decimal" class="fi" id="hgAmt" placeholder="0" style="font-size:22px;font-weight:700;padding:12px">
+  <div class="modal add">
+    <div class="add-top">
+      <button type="button" class="icon-btn" aria-label="Cerrar" onclick="closeM('mHGasto')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="add-mid"><div id="hgTitle"></div><div id="hgMode" class="seg"></div></div>
+      <button type="button" class="icon-btn" id="hgScan" aria-label="Escanear recibo" onclick="closeM('mHGasto');tab('escanear')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
     </div>
-    <div class="fl" style="margin-bottom:6px">Categoría</div>
-    <div id="hgCats" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
-    <div class="fl" id="hgPaidLbl" style="margin-bottom:6px">¿De dónde salió la plata?</div>
-    <div id="hgPaid" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
-    <div class="fld" id="hgInstRow" style="display:none;margin-bottom:12px"><div class="fl">Cuotas</div><select class="fi" id="hgInst"></select></div>
-    <div class="fr" style="margin-bottom:14px">
-      <div class="fld"><div class="fl">Detalle (opcional)</div><input type="text" class="fi" id="hgDesc" placeholder="Ej: Feria"></div>
-      <div class="fld"><div class="fl">Fecha</div><input type="date" class="fi" id="hgDate"></div>
-    </div>
-    <label id="hgRecRow" style="display:none;align-items:center;gap:8px;margin:-4px 0 14px;cursor:pointer;font-size:13px;color:var(--text-mid)"><input type="checkbox" id="hgRec" style="width:18px;height:18px;accent-color:var(--accent)"> Se repite todos los meses</label>
-    <div style="display:flex;gap:8px">
-      <button class="btn bp" style="flex:1" onclick="saveHGasto()">Guardar</button>
-      <button class="btn bg" onclick="closeM('mHGasto')">Cancelar</button>
-      <button class="btn bg" id="hgDel" style="color:var(--red);border-color:rgba(239,68,68,.2)" onclick="delHMov(_hEdit,'mHGasto')">Eliminar</button>
-    </div>
-    <div id="hgOther" style="display:none;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
-      <div class="fl" style="margin-bottom:8px">O registrar otra cosa</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="chip" style="padding:8px 13px;font-size:12px" onclick="closeM('mHGasto');tab('escanear')">Escanear</button>
-        <button type="button" class="chip" style="padding:8px 13px;font-size:12px" onclick="openQuickSaving()">Ahorro</button>
-        <button type="button" class="chip" id="hgDebt" style="padding:8px 13px;font-size:12px" onclick="openQuickDebtPay()">Pago de deuda</button>
-        <button type="button" class="chip" style="padding:8px 13px;font-size:12px" onclick="openCreditSaving()">Ahorro en tarjeta</button>
+    <div class="add-body">
+      <input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" id="hgAmt" class="add-amt" placeholder="0" aria-label="Monto">
+      <div style="text-align:center"><div class="mini-cur" id="cur-hgasto"><button type="button" class="mini-cur-btn" onclick="selTxCur('hgasto','UYU',this)">UYU</button><button type="button" class="mini-cur-btn" onclick="selTxCur('hgasto','USD',this)">USD</button></div></div>
+      <div id="hgDup" class="dup-note" style="display:none;margin-top:14px"></div>
+      <div class="add-h"><span>Categoría</span><span class="add-link" id="hgCatAll"></span></div>
+      <div id="hgCats" class="add-cats"></div>
+      <div class="agroup">
+        <div class="arow" id="hgPaidRow"><span class="alab">Pagué con</span><span class="aval"></span><svg class="rchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg><select id="hgPaidSel" aria-label="Forma de pago" onchange="pickPaid(this.selectedIndex)"></select></div>
+        <div class="arow" id="hgInstRow"><span class="alab">Cuotas</span><span class="aval"></span><svg class="rchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg><select id="hgInst" aria-label="Cuotas" onchange="hSyncRows()"></select></div>
+        <div class="arow" id="hgDateRow"><span class="alab">Fecha</span><span class="aval"></span><svg class="rchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg><input type="date" id="hgDate" aria-label="Fecha" onclick="try{this.showPicker()}catch(e){}" onchange="hSyncRows()"></div>
+        <label class="arow"><span class="alab">Detalle</span><input type="text" class="atext" id="hgDesc" placeholder="Opcional" autocomplete="off" enterkeyhint="done"></label>
+        <label class="arow" id="hgRecRow"><span class="alab" style="flex:1">Se repite todos los meses</span><input type="checkbox" class="asw" id="hgRec"></label>
       </div>
+      <button type="button" id="hgMine" class="add-quiet" style="display:none;color:var(--accent)" onclick="closeM('mHGasto')">No es del hogar, es mío</button>
+      <button type="button" id="hgDel" class="add-quiet" style="display:none;color:var(--red)" onclick="delHMov(_hEdit,'mHGasto')">Eliminar gasto</button>
+      <div id="hgOther" class="add-other"><span>¿No es un gasto?</span>
+        <button type="button" onclick="openQuickSaving()">Ahorro</button><button type="button" id="hgDebt" onclick="openQuickDebtPay()">Pago de deuda</button><button type="button" onclick="openCreditSaving()">Ahorro en tarjeta</button></div>
     </div>
+    <div class="add-foot"><button type="button" class="btn bp" onclick="saveHGasto()">Guardar</button></div>
   </div>
 </div>
 
@@ -1480,7 +1533,7 @@ onAuthStateChanged(auth, (user) => {
     <div class="prev" id="prev">
       <div class="prevh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><div class="prevht">Revisá y confirmá</div></div>
       <div class="prevb">
-        <div id="prevWho" style="display:none;gap:6px;margin-bottom:10px"><button type="button" class="chip on" style="flex:1;padding:9px">Personal</button><button type="button" class="chip" style="flex:1;padding:9px" onclick="openHCapture()">Hogar</button></div>
+        <div class="seg" id="prevWho" style="display:none;margin-bottom:10px"><button type="button" class="chip on" >Personal</button><button type="button" class="chip"  onclick="openHCapture()">Hogar</button></div>
         <div id="prevDup" class="dup-note" style="display:none;margin:0 0 10px"></div>
         <div class="fr f1" style="margin-bottom:0">
           <div class="fld"><div class="fl">Descripción</div><input type="text" class="fi" id="pd" placeholder="¿Qué fue?"></div>
@@ -1538,7 +1591,7 @@ onAuthStateChanged(auth, (user) => {
           <div style="font-size:13px;font-weight:700" id="bulkTitle">Transacciones encontradas</div>
           <div style="font-size:11px;color:var(--text-muted)" id="bulkCount"></div>
         </div>
-        <div id="bulkWho" style="display:none;gap:6px;margin-bottom:10px"><button type="button" class="chip" style="flex:1;padding:9px" onclick="setBulkHogar(false)">Personal</button><button type="button" class="chip" style="flex:1;padding:9px" onclick="setBulkHogar(true)">Hogar</button></div>
+        <div class="seg" id="bulkWho" style="display:none;margin-bottom:10px"><button type="button" class="chip"  onclick="setBulkHogar(false)">Personal</button><button type="button" class="chip"  onclick="setBulkHogar(true)">Hogar</button></div>
         <div id="bulkList"></div>
         <div style="display:flex;gap:8px;margin-top:12px">
           <button class="btn bp" onclick="confirmBulk()" style="flex:1" id="bulkConfirmBtn">Agregar todas</button>
@@ -7124,16 +7177,42 @@ function rHogar(){
 
 // ---------- Gasto ----------
 function hChips(id,opts,cur,fn){
-  document.getElementById(id).innerHTML=opts.map(([v,l],i)=>'<button type="button" class="chip'+(v===cur?' on':'')+'" style="padding:8px 13px;font-size:12px" onclick="'+fn+'('+i+')">'+hEsc(l)+'</button>').join('')
-    +(id==='hgCats'?'<button type="button" class="chip" style="padding:8px 13px;font-size:12px;border-style:dashed" onclick="addHCat()">+ Otra</button>':'');
+  document.getElementById(id).innerHTML=opts.map(([v,l],i)=>'<button type="button" class="chip'+(v===cur?' on':'')+'" style="padding:8px 13px;font-size:12px" onclick="'+fn+'('+i+')">'+hEsc(l)+'</button>').join('');
 }
 function hPaidOpts(){return [['cuenta','Cuenta común'],['p1',S.hogar.n1],['p2',S.hogar.n2]];}
+function hCatChips(list,cur,fn){
+  document.getElementById('hgCats').innerHTML=list.map((c,i)=>'<button type="button" class="chip'+(c===cur?' on':'')+'" onclick="'+fn+'('+i+')">'+hEsc(c)+'</button>').join('');
+}
+function hSel(id,opts,cur){document.getElementById(id).innerHTML=opts.map(([v,l])=>'<option value="'+hEsc(v)+'"'+(v===cur?' selected':'')+'>'+hEsc(l)+'</option>').join('');}
+function hDateLbl(d){
+  if(!d)return 'Elegir';
+  const t=hToday(),n=Math.round(_dupDays(d,t));
+  return d===t?'Hoy':d<t&&n===1?'Ayer':new Date(d+'T12:00:00').toLocaleDateString('es-UY',{day:'numeric',month:'short',...(d.slice(0,4)!==t.slice(0,4)?{year:'numeric'}:{})});
+}
+function hSyncRows(){ // el valor visible de cada fila; el control nativo va transparente arriba
+  document.querySelectorAll('#mHGasto .arow').forEach(rw=>{
+    const v=rw.querySelector('.aval'),c=rw.querySelector('select,input[type=date]');
+    if(v&&c)v.textContent=c.type==='date'?hDateLbl(c.value):(c.options[c.selectedIndex]||{}).text||'';
+  });
+}
 function hDrawGasto(){
+  const p=_addMode==='personal',lab=document.querySelector('#hgPaidRow .alab'),all=document.getElementById('hgCatAll');
   if(_addMode)drawAddMode();
-  if(_addMode==='personal'){drawPersonal();return;}
-  document.getElementById('hgPaidLbl').textContent='¿De dónde salió la plata?';hShow('hgInstRow',false);hShow('hgRecRow',false);
-  hChips('hgCats',S.hogar.cats.map(c=>[c,c]),_hCat,'pickHCat');hChips('hgPaid',hPaidOpts(),_hPaid,'pickHPaid');}
-function pickHCat(i){_hCat=S.hogar.cats[i];hDrawGasto();}
+  hShow('hgTitle',!(_addMode&&S.hogar));document.getElementById('hgScan').style.visibility=_addMode?'':'hidden';
+  if(p)drawPersonal();
+  else{
+    hCatChips(S.hogar.cats,_hCat,'pickHCat');
+    all.innerHTML='<button type="button" onclick="addHCat()">+ Nueva</button>';
+    lab.textContent='Pagó';hSel('hgPaidSel',hPaidOpts(),_hPaid);
+  }
+  hShow('hgInstRow',p&&_pPay!=='debit');hShow('hgRecRow',p);
+  hSyncRows();
+}
+function pickPaid(i){if(_addMode==='personal')pickPPay(i);else pickHPaid(i);}
+// al elegir categoría se baja el teclado, así queda a la vista el resto
+function hBlur(){const a=document.activeElement;if(a&&a.blur&&a.id==='hgAmt')a.blur();}
+function hAmt(){return hRound(parseFloat(hVal('hgAmt').replace(/\s/g,'').replace(',','.')));}
+function pickHCat(i){hBlur();_hCat=S.hogar.cats[i];hDrawGasto();}
 function pickHPaid(i){_hPaid=hPaidOpts()[i][0];hDrawGasto();}
 function addHCat(){
   const n=(prompt('Nombre de la categoría')||'').trim();if(!n)return;
@@ -7162,12 +7241,20 @@ function topCats(n){
   S.gastos.forEach(g=>{if(!g.isDebtPayment&&!g.isSaving&&new Date(g.date+'T12:00:00')>=cut)cnt[g.category]=(cnt[g.category]||0)+1;});
   return ok.filter(c=>!own||c!==own.name).map((c,i)=>[c,cnt[c]||0,i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).slice(0,n).map(x=>x[0]);
 }
+// Teclado del celular: los modales ocupan solo la parte visible de la pantalla
+function fitKeyboard(){
+  const v=window.visualViewport;if(!v)return;
+  const st=document.documentElement.style,kb=Math.max(0,window.innerHeight-v.height-v.offsetTop);
+  st.setProperty('--vt',v.offsetTop+'px');st.setProperty('--kb',kb+'px');st.setProperty('--vh',v.height+'px');
+  document.documentElement.classList.toggle('kb',kb>120);
+}
+if(window.visualViewport){['resize','scroll'].forEach(e=>window.visualViewport.addEventListener(e,fitKeyboard));fitKeyboard();}
 function openAdd(mode){
   _hEdit=null;_hCapture=false;
   _addMode=S.hogar&&(mode==='hogar'||(!mode&&document.getElementById('t-hogar').style.display==='block'))?'hogar':'personal';
   document.getElementById('hgTitle').textContent='Nuevo gasto';
   ['hgMine','hgDup','hgDel'].forEach(x=>hShow(x,false));
-  document.getElementById('hgMode').style.display=S.hogar?'flex':'none';hShow('hgOther',true);
+  hShow('hgMode',!!S.hogar);hShow('hgOther',true);
   hShow('hgDebt',(S.debts||[]).some(d=>debtPaidExcl(d.id)<+d.total));
   const last=S.gastos[S.gastos.length-1];
   hSetCur('hgasto',_addMode==='hogar'?S.hogar.cur:(last&&last.origCur)||S.currency);
@@ -7179,30 +7266,29 @@ function openAdd(mode){
 }
 function setAddMode(m){_addMode=m;hDrawGasto();}
 function drawAddMode(){
-  document.getElementById('hgMode').innerHTML=[['personal','Personal'],['hogar','Hogar']].map(([k,l])=>'<button type="button" class="chip'+(k===_addMode?' on':'')+'" style="flex:1;padding:10px;font-size:13px" onclick="setAddMode(\''+k+'\')">'+l+'</button>').join('');
+  document.getElementById('hgMode').innerHTML=[['personal','Personal'],['hogar','Hogar']].map(([k,l])=>'<button type="button" class="chip'+(k===_addMode?' on':'')+'" onclick="setAddMode(\''+k+'\')">'+l+'</button>').join('');
 }
 let _pTop=[];
 function pPayOpts(){return [['debit','Débito']].concat(getCards().length?getCards().map(c=>[c.id,c.name]):[['credit','Crédito']]);}
 function drawPersonal(){
   _pTop=topCats(6);if(_pCat&&!_pTop.includes(_pCat))_pTop=[_pCat,..._pTop.slice(0,5)];
-  const st='padding:8px 13px;font-size:12px';
-  document.getElementById('hgCats').innerHTML=_pTop.map((c,i)=>'<button type="button" class="chip'+(c===_pCat?' on':'')+'" style="'+st+'" onclick="_pCat=_pTop['+i+'];hDrawGasto()">'+hEsc(c)+'</button>').join('')
-    +'<select class="chip" aria-label="Más categorías" style="'+st+';border-style:dashed;max-width:110px" onchange="pickPCat(this.value)"><option value="">Más…</option>'+document.getElementById('egCat').innerHTML+'</select>';
-  document.querySelector('#hgCats select').value='';
-  document.getElementById('hgPaidLbl').textContent='¿Cómo pagaste?';
-  hChips('hgPaid',pPayOpts(),_pPay,'pickPPay');
-  hShow('hgInstRow',_pPay!=='debit');document.getElementById('hgRecRow').style.display='flex';
+  hCatChips(_pTop,_pCat,'pickPTop');
+  document.getElementById('hgCatAll').innerHTML='Ver todas<select aria-label="Todas las categorías" onchange="pickPCat(this.value)"><option value="">Elegí una categoría</option>'+document.getElementById('egCat').innerHTML+'</select>';
+  document.querySelector('#hgCatAll select').value='';
+  document.querySelector('#hgPaidRow .alab').textContent='Pagué con';
+  hSel('hgPaidSel',pPayOpts(),_pPay);
 }
+function pickPTop(i){hBlur();_pCat=_pTop[i];hDrawGasto();}
 function pickPPay(i){_pPay=pPayOpts()[i][0];if(_pPay==='debit')hSet('hgInst','1');hDrawGasto();}
 function pickPCat(v){
   if(v==='__newcat__'){
     hSet('ncName','');hSet('ncBudget','0');hSet('ncIcon','');updIconPreview('nc');
     document.getElementById('mNewCat')._fromAdd=true;openM('mNewCat');return;
   }
-  if(v){_pCat=v;hDrawGasto();}
+  if(v){_pCat=v;hDrawGasto();document.getElementById('hgCats').scrollLeft=0;}
 }
 function savePGasto(){
-  const v=parseFloat(hVal('hgAmt')),date=hVal('hgDate'),cur=txCur.hgasto,cr=_pPay!=='debit';
+  const v=hAmt(),date=hVal('hgDate'),cur=txCur.hgasto,cr=_pPay!=='debit';
   if(!(v>0)){toast('Ingresá un monto');return;}
   if(!date){toast('Ingresá una fecha');return;}
   if(!_pCat){toast('Elegí una categoría');return;}
@@ -7219,7 +7305,7 @@ function hMoney(v,cur,old){
 function hPut(m){const i=S.hogarMovs.findIndex(x=>x.id===m.id);if(i>=0)S.hogarMovs[i]=m;else S.hogarMovs.push(m);}
 function saveHGasto(){
   if(_addMode==='personal'){savePGasto();return;}
-  const v=parseFloat(hVal('hgAmt')),date=hVal('hgDate');
+  const v=hAmt(),date=hVal('hgDate');
   if(!(v>0)){toast('Ingresá un monto');return;}
   if(!date){toast('Ingresá una fecha');return;}
   const old=_hEdit?hMovs().find(x=>x.id===_hEdit):null;
@@ -7313,7 +7399,7 @@ function openHAporte(who,id){
   hSet('haAmt',m?m.origAmount:Math.max(0,Math.round(hDue(cfg)[_haWho]-(_haWho==='p1'?M.a1:M.a2)))||'');
   hSet('haDate',m?m.date:hDateFor());
   document.getElementById('haLink').checked=m?!!m.gastoId:true;
-  hShow('haLinkRow',_haWho==='p1');hShow('haDel',!!m);openM('mHAporte');
+  document.getElementById('haLinkRow').style.display=_haWho==='p1'?'flex':'none';hShow('haDel',!!m);openM('mHAporte');
 }
 function hLinkCat(){ // categoría personal donde cae el aporte propio
   let c=S.categories.find(x=>getCatId(x)===S.hogar.linkCat)||S.categories.find(x=>x.name.toLowerCase()==='hogar');
